@@ -1,7 +1,7 @@
 # Principles for Repositories
 
-**Constitution revision:** 2026-08-22.2  
-**Status:** Complete replacement edition. This edition resets the former numeric principle and strict-rule identifiers. A repository adopts this edition only through the reconciliation required by `ADOPT-3`.
+**Constitution revision:** 2026-08-22.3  
+**Status:** Complete replacement text in the namespaced 2026-08-22 edition line. This revision preserves every semantic rule identifier from revision 2026-08-22.2. A repository adopts it only through the reconciliation required by `ADOPT-3`.
 
 ## 1. Purpose, scope, and requirements language
 
@@ -23,10 +23,10 @@ When this constitution requires a fact or decision to be recorded, the repositor
 
 The following block is normative routing text. Every adopting repository MUST copy it verbatim into the repository-root `CLAUDE.md`. `CLAUDE.md` is the real file; repository-root `AGENTS.md` MUST be a symlink to it. Repository-specific instructions may surround the block but MUST NOT alter it.
 
-<!-- BEGIN PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-08-22.2 -->
+<!-- BEGIN PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-08-22.3 -->
 ## Repository constitution
 
-This repository adopts `docs/principles/principles-for-repos.md`, revision **2026-08-22.2**, as binding. `CLAUDE.md` is the real root instruction file and `AGENTS.md` is its symlink. A namespace name below, such as `PURP`, means every constitutional rule whose identifier begins with that namespace and a hyphen.
+This repository adopts `docs/principles/principles-for-repos.md`, revision **2026-08-22.3**, as binding. `CLAUDE.md` is the real root instruction file and `AGENTS.md` is its symlink. A namespace name below, such as `PURP`, means every constitutional rule whose identifier begins with that namespace and a hyphen.
 
 ### Mandatory reading
 
@@ -54,7 +54,7 @@ Human selection authorizes priority and a bounded appetite. It does not by itsel
 Stop before further discretionary implementation when any of the following appears: a missing input or undefined semantic oracle; an unapproved capability class; a second independently invocable or abandonable pipeline; uncontrolled change fan-out; a non-convergence or resource tripwire; appetite exhaustion or an outstanding terminal decision; ambiguous acceptance or publication scope; or a conflict whose governing rule has not been resolved.
 
 If the applicable constitutional text cannot be located or read, substantive work is not authorized. Ambiguity preserves the safeguard and requires a human decision; it does not grant permission.
-<!-- END PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-08-22.2 -->
+<!-- END PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-08-22.3 -->
 
 ## 3. Normative definitions
 
@@ -77,6 +77,8 @@ If the applicable constitutional text cannot be located or read, substantive wor
 **Independent pipeline** is an invocable path from accepted real input through decision or semantic authority and side effects to a primary output, with its own acceptance or failure behavior and a coherent release, parking, removal, or abandonment decision. A function, phase, UI, library, or handoff is not an independent pipeline merely because it is a step.
 
 **Primary outcome** is the human-selected result whose acceptance justifies the repository or current workstream. **Enabling work** exists only to make a primary outcome possible. **Stewardship** maintains an already accepted product. **Deferred possibilities** are not active work.
+
+**Product-bearing artifact or release** is accepted as part of the selected primary outcome or as authoritative input to a named consumer, and is intended to survive for its declared scope rather than exist only to answer a bounded decision. Product-bearing does not mean immutable, exhaustive beyond that scope, or protected from later replacement.
 
 **Primary path** is the shortest evidence-bearing path from the current bottleneck to an acceptance-bearing increment of the selected primary outcome.
 
@@ -132,7 +134,9 @@ The unqualified word `validator` MUST NOT hide which role is intended. Mechanica
 
 **Trigger:** A repository is founded, activated after dormancy, or materially reoriented.
 
-**Rule:** The repository MUST name its purpose class—income-seeking, necessary support, personal utility, research or learning, or recreation—together with the benefit that would justify continued investment, the more important work it displaces, its initial appetite, and the event that permits expansion. The classes are not a moral ranking. A recreational or speculative repository MUST NOT silently consume enterprise-scale resources, and an income-seeking label is not evidence of market value.
+**Rule:** The repository MUST name its purpose class—income-seeking, necessary support, personal utility, research or learning, or recreation—together with the benefit that would justify continued investment, its initial appetite, the event that permits expansion, and the work it displaces. Before founding, reactivation, or material reorientation, the acceptance authority MUST name every other repository it governs that has not reached an accepted primary artifact satisfying its selected primary outcome and is not explicitly parked or abandoned, then state which unfinished work this repository displaces and why the trade is intended. The classes are not a moral ranking. A recreational or speculative repository MUST NOT silently consume enterprise-scale resources, and an income-seeking label is not evidence of market value.
+
+Founding a rewrite, spin-off, replacement, upstream extraction, or other repository that materially continues the same premise, selected primary outcome, product promise, or unresolved experiment MUST carry forward the consumed appetite and every outstanding terminal decision that concern that continuity. A new repository, codebase, language, presentation layer, renamed mechanism, or cosmetically narrower slice does not by itself reset them. The carryover ends only when the acceptance authority records a materially different primary claim or terminal decision; another locally successful increment does not discharge the old decision. A genuinely independent product or pipeline split under `BOUND-2`, including a prerequisite producer selected under `PURP-5`, MAY receive its own appetite when it has its own human-selected primary outcome and abandonment decision, but the originating or parked consumer's state remains recorded and is not silently discharged.
 
 These facts SHOULD occupy a few sentences in an existing mission or founding issue. They MUST NOT create a separate portfolio-management system or recurring reporting duty.
 
@@ -162,11 +166,11 @@ Preserve lawful, safe, inspectable incumbent evidence even when it is quarantine
 
 ### PURP-5 — Prerequisites are products when the promise depends on them
 
-**Trigger:** A repository's primary promise materially depends on a catalog, corpus, ontology, benchmark, evidence base, model, dataset, structured artifact, external capability, or other prerequisite that is unavailable or unaccepted at the fidelity consumed.
+**Trigger:** A repository's selected primary promise materially depends on a catalog, corpus, ontology, benchmark, evidence base, model, dataset, structured artifact, external capability, or other prerequisite that is unavailable or unaccepted at the fidelity and coverage that promise materially requires.
 
-**Rule:** Treat the prerequisite as a primary research, data, or capability product with its own acceptance boundary. Park the dependent consumer workstream until a declared, versioned release is accepted for the decisions it must support. The release MUST expose intended coverage, provenance, known omissions, contamination status, authority state, validity limits, failure behavior, supported consumer tasks or decisions, and maintenance burden.
+**Rule:** Prerequisite sufficiency MUST be judged against the selected primary promise, not against a deliberately narrow current slice, probe, fixture, or presentation experiment. Treat the prerequisite as a primary research, data, content, or capability product with its own acceptance boundary. Park the dependent consumer workstream until a declared, versioned, product-bearing release is accepted for the decisions it must support and covers the complete declared scope that the downstream primary promise is intended or expected to materially exercise. The release MUST be intended as the real authoritative prerequisite for that scope, not as a seed, sample, fixture, placeholder, or knowingly compromised stand-in. It MAY be improved or replaced later; completeness here means authoritative for the declared consumer scope, not immutable or exhaustive beyond it. A known omission is compatible with readiness only when it is exposed and cannot materially change the consumer's accepted meaning, behavior, available decisions, outcomes, or required content. The release MUST expose intended coverage, provenance, known omissions, contamination status, authority state, validity limits, failure behavior, supported consumer tasks or decisions, and maintenance burden.
 
-A producer repository MAY be active when creating that artifact is itself the human-selected primary outcome for a named next use. This does not activate the downstream repository or authorize speculative fields, services, backlog, or infrastructure beyond the accepted producer artifact. A bounded sample MAY test an interface or falsify a consumer mechanism; it MUST NOT masquerade as prerequisite readiness, become canonical by inertia, or create a catalog-completion duty.
+A producer repository MAY be active when creating that artifact is itself the human-selected primary outcome for a named next use. This does not activate the downstream repository or authorize speculative fields, services, backlog, or infrastructure beyond the accepted producer artifact. Under `EVID-2`, a bounded sample or downstream probe MAY test an interface or falsify a consumer mechanism when its result can materially change whether or how the prerequisite should be pursued. It remains decision-only under `EVID-4`: it MUST NOT masquerade as prerequisite readiness, become canonical by inertia, authorize dependent architecture or product work, count as progress toward the downstream product, or create a completion duty for the sample.
 
 ### PURP-6 — Supply and demand close in both directions
 
@@ -190,7 +194,7 @@ If those facts cannot be named, the work MUST be deferred or parked. Local corre
 
 **Trigger:** Work rests on an unproven premise, temporary bootstrap, candidate architecture, or experiment.
 
-**Rule:** Give the premise an appetite proportionate to its decision, including semantic surface and human burden. An artifact count is not an appetite when internal obligations can expand without bound. A temporary bootstrap that may constrain later work MUST name its owner, bounded purpose, allowed consumers, prohibited dependents, appetite, replacement or removal condition, and expiry event or date. It MUST NOT gain consumers or become canonical through inertia.
+**Rule:** Give the premise an appetite proportionate to its decision, including semantic surface and human burden. An artifact count is not an appetite when internal obligations can expand without bound. When an experimental artifact could be mistaken for primary progress or prerequisite readiness, classify it under `EVID-4` before implementation. A temporary bootstrap that may constrain later work MUST name its owner, bounded purpose, allowed consumers, prohibited dependents, appetite, replacement or removal condition, and expiry event or date. It MUST NOT gain consumers or become canonical through inertia.
 
 Approval to implement authorizes an experiment, not adoption. Outside work MAY treat the premise as binding only after the human inspects a real end-to-end result and explicitly adopts the exact premise and scope. Human doubt narrows the work to the cheapest bounded falsifying experiment and blocks dependency fan-out. If the premise fails, is abandoned, or remains unadopted when its appetite ends, remove it from active agent context, active dependency graphs, and default publication paths; rejustify any survivor independently. There is no duty to salvage it.
 
@@ -218,6 +222,8 @@ Unless another threshold was accepted in advance, the **second consecutive deman
 
 Only work strictly necessary to assemble evidence for the outstanding decision, preserve or quarantine the exact state, or minimally contain imminent data loss, credential exposure, or immediately exploitable security harm MAY continue. Emergency containment remains narrow, is recorded separately, and does not displace the outstanding decision as the next repository action. Continuation or extension requires fresh human reprioritization with explicit scope and appetite.
 
+Count consecutive extensions of the same outstanding terminal decision, including extensions carried across a successor repository under `PURP-1`. Each extension MUST name the specific evidence the decision still lacks, why the evidence already accumulated cannot decide it, and the exact scope intended to obtain it. At most **two consecutive extensions** are permitted after the original appetite. When the second extension expires or is exhausted, a third is unavailable: the acceptance authority MUST decide on the evidence in hand by adopting, rejecting, narrowing, parking, or reframing. The count resets only when the acceptance authority records a materially different primary claim or terminal decision. Changing repository, lane, mechanism, or presentation; renaming or cosmetically narrowing the slice; or producing another locally successful increment does not discharge the decision or reset the count.
+
 ### WORK-6 — Consumers drive substrate; future compatibility stays cheap
 
 **Trigger:** Storage, validation, rendering, audit, release, governance, or another substrate is proposed for a capability or consumer that has not yet executed its smallest real slice; or a future cross-cutting requirement is cited.
@@ -238,7 +244,7 @@ A future requirement MAY justify a cheap, reversible compatibility choice or smo
 
 **Trigger:** Important premises are uncertain, or research or experimentation is proposed.
 
-**Rule:** Order uncertainties by dependency and attack the earliest unresolved premise whose failure would invalidate later work, using the cheapest evidence adequate to decide it. A downstream experiment MAY run ahead only when it is bounded and can materially change whether its prerequisite should be pursued. A risk gains no priority merely because it is concrete or satisfying to engineer.
+**Rule:** Order uncertainties by dependency and attack the earliest unresolved premise whose failure would invalidate later work, using the cheapest evidence adequate to decide it. A downstream experiment MAY run ahead only when it is bounded and can materially change whether or how its prerequisite should be pursued. A risk gains no priority merely because it is concrete or satisfying to engineer.
 
 Unless a research artifact is itself the accepted primary outcome, the experiment MUST name the blocked decision, claim, sufficient evidence, appetite, and possible terminal outcomes before work. Afterward, decide adopt, reject, park, narrow, or reframe. A fixed research-gate sequence, unanswered-question inventory, issue count, or closure history is not a value stream and creates no duty to continue.
 
@@ -256,6 +262,8 @@ A completed accepted work is stronger evidence than a comprehensive process. Wor
 
 **Rule:** Distinguish a **seam probe**, which proves that real input can cross a boundary and produce some real output, from an **acceptance-bearing vertical slice**, which proves that the path can express, produce, validate, and operationally sustain the smallest accepted real demand with its required configurations, populations, controls, scale, provenance, refusal behavior, and verdict path. Disconnected demonstrations MUST NOT accumulate into proof of stack, platform, framework, product-line, or product fitness.
 
+When the distinction affects priority or adoption, classify a prototype or experiment in its existing authoritative issue or decision as **product-bearing** or **decision-only** before implementation or, for an existing artifact, before treating its output as progress. A decision-only experiment exists to answer a named decision. It MAY be disposable and MAY require high presentation or operational fidelity, but its acceptance authorizes only the claim and decision it was designed to bear. It MUST NOT be counted as progress toward a downstream primary artifact, prerequisite readiness, or a reusable product merely because it is polished, extensive, expensive, or shaped like the eventual product. Later promotion of its implementation requires separate satisfaction of the applicable real-input, authority, acceptance, boundary, and publication rules; implementation inertia is not promotion.
+
 Simulation and statistics MAY diagnose behavior, compare declared properties, or falsify a measurable claim. They MUST NOT manufacture meaning, taste, fun, desirability, or human acceptance. More passing tests increase confidence only relative to a valid oracle. Evidence, fixtures, consumers, or obligations created solely by the candidate architecture to exercise itself establish internal consistency at most; they do not prove necessity, demand, fitness, or authority.
 
 ### EVID-5 — Real inputs authorize only local first paths
@@ -270,7 +278,9 @@ One real input authorizes only a deliberately local, replaceable first path. Bro
 
 **Trigger:** A representation or capability is claimed to be reusable across products, domains, repositories, or independent consumers; or it will constrain them as a shared contract.
 
-**Rule:** Adoption MUST use at least **three materially different real cases** during design and **one further holdout case** not used to design it, unless one of the exceptions below applies. Count alone is insufficient: cases MUST exercise different pressures. Target-specific language, fields, defaults, fixtures, source choices, or assumptions discovered in supposedly general material block adoption until removed or quarantined and the holdout is re-evaluated.
+**Rule:** Adoption MUST use at least **three materially different real cases** during design and **one further holdout case** not used to design it, unless one of the exceptions below applies. Count alone is insufficient: cases MUST exercise different pressures. For a cross-product or product-family claim, the cases MUST come from materially different named products or independent consumers. For another generalization claim, they MUST arise from independently selected product-bearing artifacts or current accepted consumers. Synthetic variants, planned future products, decision-only probes, and nominal products created merely to manufacture reusable demand do not qualify. Target-specific language, fields, defaults, fixtures, source choices, or assumptions discovered in supposedly general material block adoption until removed or quarantined and the holdout is re-evaluated.
+
+A repository MUST NOT be founded or expanded as the permanent home of an imagined family of future products merely to maximize reuse. Product-specific work remains local and separately abandonable unless `BOUND-2` independently permits co-location. Once materially different real products create repeated pressure, observed commonality MAY be extracted under `BOUND` and `INT` into an explicitly versioned shared component or repository. Publication status, confidentiality, licensing, and the wish to keep reusable domain material private affect custody and distribution; they do not establish demand, earn generality, justify a multi-product repository, or waive the required cases. A justified shared capability MAY be public or private.
 
 A smaller set is permissible only for an intrinsically finite problem, an external formal standard that fully governs the representation, or a scoped waiver. This rule does not apply to ordinary implementation-local refactoring, helper extraction, or deduplication whose behavioral contract is mechanically evident and which makes no cross-product, domain-neutral, or published reuse claim. Such code remains local and reversible until broader pressure exists.
 
@@ -288,7 +298,7 @@ Touching every declared identifier proves only traversal of pinned identities. I
 
 **Rule:** Fitness includes whether the actual maintainer can repeatedly author, inspect, debug, test, localize, release, recover, and maintain through the proposed path at acceptable burden. A workflow the maintainer will not accept is unfit even if isolated functions work.
 
-A request for manual testing MUST name the decision affected, why automation or a smaller proxy is inadequate, expected burden, and stopping condition. Representation-created obligations count as cost under `REP-2`; they are not primary progress.
+A request for manual testing or evaluation MUST name the decision affected, why automation or a smaller proxy is inadequate, expected burden, and stopping condition. Where repeated human judgment is a binding oracle, the appetite MUST also declare and count a cumulative ceiling in the unit that actually consumes human attention, such as launches, playtests, listening passes, reading passes, review batches, selection rounds, or another declared unit. Accepted, rejected, and inconclusive evaluations all count; an appetite denominated only in developer time is insufficient when human judgment is the iteration loop. An agent that cannot adequately exercise or perceive the artifact MUST treat that human loop as a first-class resource constraint. A one-time acceptance that is not an iteration loop does not require a separate evaluation ceiling. Representation-created obligations count as cost under `REP-2`; they are not primary progress.
 
 ### EVID-9 — Narrowing rechecks the surviving real domain
 
@@ -420,6 +430,8 @@ Ordinary operation MUST NOT require live reads of the producer's working tree, i
 
 **Rule:** Feedback MUST travel as an explicitly non-authoritative proposal package containing the source package identity, proposed claims or changes, evidence, scope, uncertainty, conflicts, and known omissions. The upstream repository alone accepts and mutates its state.
 
+A consumer-owned adapter or projection MAY add consumer-specific representation, presentation, validation, policy, or state, but it MUST NOT silently amend, contradict, or replace producer-owned semantic truth or behavior that the consumer claims as imported authority. When the consumer's primary promise requires such a source-semantic change, the affected downstream work MUST remain blocked until the producer accepts the change, emits a new versioned package, and the consumer imports and accepts it. A consumer-specific interpretation that is explicitly local, does not claim to alter producer truth, and remains within the consumer's own authority is unaffected.
+
 Repository-scoped identifiers remain scoped. The consumer preserves producer identities as provenance and allocates its own identities; independent repositories MUST NOT share a global identifier allocator or universal internal schema merely for convenience. Manual transfer or an ordinary file-import command SHOULD remain the default transport until repeated real exchanges justify automation.
 
 ### INT-3 — Direct legacy access is a bounded migration exception
@@ -468,7 +480,7 @@ Control records MUST remain minimal and recoverable. They MUST NOT become a seco
 
 **Trigger:** Authorized work will continue without the human present, cross an overnight period, or hand off to another context.
 
-**Rule:** It MAY continue only inside an already accepted bounded issue whose durable state records the current acceptance boundary and exact next acceptance-bearing increment, consumed and remaining appetite, review-cycle count, repository allocation streak, applicable demand-null streak, outstanding terminal decision or freeze, newly discovered capability classes or pipeline concerns, unresolved finding classifications, publication limits, exact prospective publication set, and the action to take on ambiguity or failure.
+**Rule:** It MAY continue only inside an already accepted bounded issue whose durable state records the current acceptance boundary and exact next acceptance-bearing increment, consumed and remaining appetite, review-cycle count, repository allocation streak, applicable demand-null streak, any outstanding terminal decision and its consecutive extension count, any active freeze, newly discovered capability classes or pipeline concerns, unresolved finding classifications, publication limits, exact prospective publication set, and the action to take on ambiguity or failure.
 
 The clock boundary alone does not force a stop when this state exists and no tripwire has fired. Missing state, required reasoning reconstruction, or a crossed tripwire MUST stop continuation before the unattended interval. Reconstruction from transcript or memory does not restore authority. Human absence never authorizes crossing an appetite, authority, scope, capability-class, repository-boundary, non-convergence, or publication boundary.
 
@@ -478,7 +490,7 @@ The clock boundary alone does not force a stop when this state exists and no tri
 
 **Trigger:** Risk-bearing work is about to enter TDD, implementation, exact-candidate review, `ready-for-agent`, AFK, or unattended execution.
 
-**Rule:** Establish that supplied inputs contain the information required for the promised outputs. Identify the finite representation or oracle where one exists, semantic authority, uncertainty behavior, smallest acceptance-bearing increment, appetite, stop conditions, and safe publication boundary.
+**Rule:** Establish that supplied inputs contain the information required for the promised outputs. Identify the finite representation or oracle where one exists, semantic authority, uncertainty behavior, smallest acceptance-bearing increment, appetite, stop conditions, and safe publication boundary. Where repeated human judgment will be a binding oracle, execution readiness also requires the cumulative unit and ceiling mandated by `EVID-8`.
 
 Apply this gate whenever work involves unrestricted language, semantic scoring or gating, a shared abstraction, parser, DSL, ontology, framework, controller, model, migration, cross-cutting validator, large generated surface, session-spanning work, or intended default-branch publication. If any required answer is missing, the task is not ready. A label or detailed issue body cannot manufacture feasibility.
 
@@ -603,11 +615,11 @@ Deviation from a **SHOULD** records the reason, risk, and scope in the existing 
 
 **Trigger:** This edition is added to an existing repository or a repository is materially reoriented.
 
-**Rule:** Reconcile only surfaces that can currently authorize or constrain work: primary outcome and purpose class; real inputs and consumers; bottleneck and prerequisites; appetite, allocation streak, demand-null state, and outstanding terminal decisions; accepted authority; local constitutional restatements; active issues and contracts; decision-bearing tests and production code; capability and repository boundaries; agent bootstrap; and exact default-path publication state.
+**Rule:** Reconcile only surfaces that can currently authorize or constrain work: primary outcome, purpose class, portfolio displacement, and predecessor or successor state inherited under `PURP-1`; real inputs and consumers; bottleneck and prerequisites; appetite, allocation streak, demand-null state, consecutive terminal-decision extension count, and outstanding terminal decisions; accepted authority; local constitutional restatements; active issues and contracts; decision-bearing tests and production code; capability and repository boundaries; agent bootstrap; and exact default-path publication state.
 
 Classify conflicts as accepted, provisional, parked, rejected, superseded, or evidence-only. Remove non-authoritative architecture from active dependency graphs and default agent context, and resume from the smallest justified primary-path increment. This is a conflict audit, not a historical documentation migration. Version history may preserve detail.
 
-This edition resets former numeric identifiers. Existing citations MUST be updated by the safeguard they intended to invoke; number-to-number substitution without reading the old context is forbidden.
+The namespaced 2026-08-22 edition line reset the former numeric identifiers. Citations inherited from a pre-namespaced edition MUST be updated by the safeguard they intended to invoke; number-to-number substitution without reading the old context is forbidden.
 
 ### ADOPT-4 — Amendments must reduce drift rather than accumulate it
 
