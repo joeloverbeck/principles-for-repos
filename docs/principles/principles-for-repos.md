@@ -1,7 +1,7 @@
 # Principles for Repositories
 
-**Constitution revision:** 2026-08-22.3  
-**Status:** Complete replacement text in the namespaced 2026-08-22 edition line. This revision preserves every semantic rule identifier from revision 2026-08-22.2. A repository adopts it only through the reconciliation required by `ADOPT-3`.
+**Constitution revision:** 2026-08-23.1  
+**Status:** Complete replacement text in the namespaced 2026-08-22 edition line. This revision preserves every semantic rule identifier from revision 2026-08-22.3 and strengthens `PURP-2`, `PURP-4`, `WORK-3`, `EVID-3`, `EVID-5`, `REP-2`, and `ADOPT-4`. A repository adopts it only through the reconciliation required by `ADOPT-3`.
 
 ## 1. Purpose, scope, and requirements language
 
@@ -23,10 +23,10 @@ When this constitution requires a fact or decision to be recorded, the repositor
 
 The following block is normative routing text. Every adopting repository MUST copy it verbatim into the repository-root `CLAUDE.md`. `CLAUDE.md` is the real file; repository-root `AGENTS.md` MUST be a symlink to it. Repository-specific instructions may surround the block but MUST NOT alter it.
 
-<!-- BEGIN PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-08-22.3 -->
+<!-- BEGIN PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-08-23.1 -->
 ## Repository constitution
 
-This repository adopts `docs/principles/principles-for-repos.md`, revision **2026-08-22.3**, as binding. `CLAUDE.md` is the real root instruction file and `AGENTS.md` is its symlink. A namespace name below, such as `PURP`, means every constitutional rule whose identifier begins with that namespace and a hyphen.
+This repository adopts `docs/principles/principles-for-repos.md`, revision **2026-08-23.1**, as binding. `CLAUDE.md` is the real root instruction file and `AGENTS.md` is its symlink. A namespace name below, such as `PURP`, means every constitutional rule whose identifier begins with that namespace and a hyphen.
 
 ### Mandatory reading
 
@@ -34,7 +34,7 @@ Treat a reading trigger as active whenever there is reasonable doubt. A trigger 
 
 - Before founding, materially reorienting, or reconciling the repository; creating or materially revising repository foundations; or adopting a later constitutional revision: read the complete constitution.
 - Before accepting or activating work, applying an execution-ready or AFK label, opening an adjacent lane, or materially expanding scope: read `PURP`, `WORK`, and `OPS`.
-- Before adopting shared infrastructure, a schema, ontology, representation, corpus, evaluator, semantic gate, migration, generated surface, or generalized capability: read `EVID`, `SEM`, `REP`, and `GOV`.
+- Before adopting shared infrastructure, a schema, ontology, representation, persistent state model, simulator, corpus, evaluator, semantic gate, migration, generated surface, or generalized capability: read `EVID`, `SEM`, `REP`, and `GOV`.
 - Before adding, merging, or redesigning a capability, pipeline, skill family, repository boundary, or human/agent workflow: read `BOUND`, `AGENT`, and `INT`.
 - Before cross-repository import, export, feedback, migration, private-data mounting, or shared identifiers: read `INT` and `BOUND`.
 - Before unattended continuation, a context handoff, repeated repair or review, or continuation near an appetite or allocation boundary: read `AGENT`, `WORK`, and `OPS`.
@@ -51,10 +51,10 @@ Human selection authorizes priority and a bounded appetite. It does not by itsel
 
 ### Immediate stop-and-read signals
 
-Stop before further discretionary implementation when any of the following appears: a missing input or undefined semantic oracle; an unapproved capability class; a second independently invocable or abandonable pipeline; uncontrolled change fan-out; a non-convergence or resource tripwire; appetite exhaustion or an outstanding terminal decision; ambiguous acceptance or publication scope; or a conflict whose governing rule has not been resolved.
+Stop before further discretionary implementation when any of the following appears: a missing input or undefined semantic oracle; an unapproved capability class; a substantial candidate mechanism proceeding without the comparison required by `PURP-4`; a second independently invocable or abandonable pipeline; uncontrolled change fan-out; a non-convergence or resource tripwire; appetite exhaustion or an outstanding terminal decision; ambiguous acceptance or publication scope; or a conflict whose governing rule has not been resolved.
 
 If the applicable constitutional text cannot be located or read, substantive work is not authorized. Ambiguity preserves the safeguard and requires a human decision; it does not grant permission.
-<!-- END PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-08-22.3 -->
+<!-- END PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-08-23.1 -->
 
 ## 3. Normative definitions
 
@@ -68,13 +68,15 @@ If the applicable constitutional text cannot be located or read, substantive wor
 
 **Bottleneck** is the earliest unresolved condition currently preventing the selected primary outcome from reaching acceptance.
 
-**Capability class** is a substantial kind of system or authority whose introduction materially changes the accepted solution surface, such as a parser, DSL, ontology, framework, controller, model, migration system, generalized evaluator, shared registry, or new independently governed service.
+**Capability class** is a substantial kind of system or authority whose introduction materially changes the accepted solution surface, such as a parser, DSL, ontology, framework, controller, persistent state model, simulator, migration system, generalized evaluator, shared registry, or new independently governed service.
 
 **Consumer** is a current accepted use, human decision, operational path, or bounded decision-bearing experiment that requires an output at a declared fidelity. A roadmap, architecture diagram, schema, issue, or future pipeline authored merely to exercise proposed supply is not a consumer.
 
 **Decision atom** is a semantic commitment that can be accepted or rejected independently without contradicting another accepted commitment.
 
 **Independent pipeline** is an invocable path from accepted real input through decision or semantic authority and side effects to a primary output, with its own acceptance or failure behavior and a coherent release, parking, removal, or abandonment decision. A function, phase, UI, library, or handoff is not an independent pipeline merely because it is a step.
+
+**Least-complex credible intervention** is the smallest good-faith change that could plausibly produce the named effect or address the observed failure on the same representative real case without adopting the candidate's substantial new machinery. It need not be production-final or globally reusable, but it MUST exercise the causal hypothesis seriously enough that losing to it would matter.
 
 **Primary outcome** is the human-selected result whose acceptance justifies the repository or current workstream. **Enabling work** exists only to make a primary outcome possible. **Stewardship** maintains an already accepted product. **Deferred possibilities** are not active work.
 
@@ -87,6 +89,8 @@ If the applicable constitutional text cannot be located or read, substantive wor
 **Qualifying opportunity run** is a real-input execution that exposes enough relevant opportunity that a positive case should plausibly occur at the frequency assumed by the capability's accepted benefit claim. Its exposure basis is declared before interpreting the result.
 
 **Real input** is accepted material at the fidelity the first promise actually consumes. A synthetic fixture, hypothetical payload, imagined API, or example authored by the proposed system is not a real input, although it may test mechanics or falsify a candidate mechanism.
+
+**Representative real-use run** is an execution using accepted real input through the actual authoring or configuration, runtime, and presentation path far enough for the human to complete or intentionally terminate a bounded current task and inspect the material effect. A seam probe, synthetic fixture, isolated mechanic, subsystem demonstration, or internal report is not a representative real-use run merely because it succeeds.
 
 **Semantic reviewer** is a human or reasoning agent that interprets meaning and produces a revision-bound proposal with warrant and uncertainty. A semantic reviewer is not an acceptance authority unless the constitution or an explicit human decision grants that authority.
 
@@ -146,6 +150,8 @@ These facts SHOULD occupy a few sentences in an existing mission or founding iss
 
 **Rule:** Unless the human explicitly selects a mechanism itself as part of the outcome or as a binding constraint, the primary outcome MUST be stated in terms of the accepted human or consumer effect so that materially different mechanisms could satisfy it. A candidate mechanism remains replaceable until representative evidence shows that it produces the named effect through the actual authoring, testing, runtime, and presentation path at acceptable operational cost.
 
+Unless the accepted primary outcome is itself a complete declared model of a finite or formally governed domain, the domain's potentially representable facts, entities, interactions, populations, mods, products, and future cases are not a requirements inventory. A possible state or behavior earns no authority merely because a world or system could contain it; current accepted human effects and consumers determine what must be represented.
+
 An admired product, genre convention, corpus, legacy system, successful artifact, or familiar content form proves only the effect actually observed. It does not grant authority to its domain structures, stages, schemas, ontologies, pipelines, simulation models, repository boundaries, or other machinery. A direct technology constraint MAY be binding without validating the domain mechanism built with it.
 
 ### PURP-3 — One selected value stream and primary path
@@ -156,13 +162,17 @@ An admired product, genre convention, corpus, legacy system, successful artifact
 
 An agent MAY challenge the stated bottleneck with evidence, but MUST NOT redefine it to fit a preferred architecture. Several locally legitimate work items that collectively leave the primary path constitute an allocation failure under `WORK-3`.
 
-### PURP-4 — Incumbent baseline and terminal comparison
+### PURP-4 — Incumbent and least-complex credible comparison
 
 **Trigger:** A candidate capability, replacement, rewrite, redesign, migration, additive system, or allegedly new gap-filler is founded or materially activated.
 
 **Rule:** Before work begins, name what currently happens in the candidate's absence. The incumbent may be an existing system, manual routine, skill, informal notes or memory, external product, ad hoc human judgment, deliberate non-action, or genuinely nothing. When the incumbent has relevant observed effects, declare which effects the candidate must preserve or improve and which dimensions bear the claim, such as accepted-output completeness, semantic quality, maintainer burden, elapsed effort, recovery, or cost.
 
-Preserve lawful, safe, inspectable incumbent evidence even when it is quarantined from migration, ontology mining, or normative authority. At appetite exhaustion and before adoption or extension, compare actual results on the declared dimensions. Material underperformance falsifies the comparison claim and triggers reject, park, narrow, or reframe; it MUST NOT manufacture an automatic repair backlog. When the baseline is deliberate non-action or genuinely nothing, record its observable effects and costs rather than fabricating comparative evidence. If no comparable evidence exists, state the limitation rather than claiming superiority.
+When the candidate introduces or materially expands a capability class, persistent state model, simulator, ontology, DSL, framework, generalized evaluator, or other substantial machinery, also name the least-complex credible intervention that could plausibly produce the named effect or address the observed failure on the same representative real case. That intervention MUST be exercised before the candidate gains dependent infrastructure or materially expands its semantic surface. A bounded candidate probe MAY run first or in parallel when needed to make the comparison fair, but it does not waive the comparison.
+
+The simpler intervention MUST NOT be a straw man, be denied inputs the real task supplies, or be held below the fidelity needed to exercise its causal hypothesis. One good-faith simpler comparator is the default; this rule does not require an exhaustive tournament of alternatives. A separate comparator is unnecessary only when the human selected the mechanism itself as part of the outcome, an external formal or safety constraint requires it, or no materially simpler credible intervention exists and the reason is recorded before substantial implementation.
+
+Preserve lawful, safe, inspectable incumbent evidence even when it is quarantined from migration, ontology mining, or normative authority. At appetite exhaustion and before adoption or material extension, compare the candidate with the incumbent and the least-complex credible intervention on the declared dimensions. Material underperformance falsifies the comparison claim and triggers reject, park, narrow, or reframe; it MUST NOT manufacture an automatic repair backlog. When the incumbent is deliberate non-action or genuinely nothing, record its observable effects and costs rather than fabricating comparative evidence. If comparable evidence cannot be obtained, state the limitation and keep the claim experimental rather than claiming superiority.
 
 ### PURP-5 — Prerequisites are products when the promise depends on them
 
@@ -203,6 +213,8 @@ Approval to implement authorizes an experiment, not adoption. Outside work MAY t
 **Trigger:** Completed work accumulates without an acceptance-bearing primary-path increment.
 
 **Rule:** Each active repository MAY set a human-observable allocation unit and maximum consecutive streak. In the absence of an accepted repository-specific limit, the default is **three completed work items**. Opening another issue, changing lanes, performing cleanup, or completing locally correct enabling work does not reset the streak.
+
+For an experiential, interactive, or authoring-facing primary outcome, only a human-inspected representative real-use run through the affected path can reset the streak. The run MUST yield an acceptance-bearing human effect or resolve the earliest premise or prerequisite currently blocking one. An isolated action, state transition, renderer, schema, validator, simulation, diagnostic, coverage increase, refactor, or successful subsystem demonstration does not reset the streak merely because it works.
 
 When the tripwire fires, further work items MUST NOT be selected until the human explicitly continues, reprioritizes, reframes, or parks the repository. Continuation MUST state why the same direction remains justified and renew the scope, appetite, and allocation bound. No session-count alternative applies.
 
@@ -254,6 +266,8 @@ Unless a research artifact is itself the accepted primary outcome, the experimen
 
 **Rule:** First produce or materially revise a real primary artifact or substantial risk-bearing slice through the proposed path. The slice MUST exercise the actual authoring, semantic, testing, runtime, and presentation risks that bear the claim. When look, feel, motion, latency, readability, interaction, or another presentation quality is material, the slice MUST reach enough fidelity to judge it; a misleading debugging abstraction is not evidence.
 
+For an experiential, interactive, or authoring-facing primary outcome, the slice MUST permit the human to complete or intentionally terminate a bounded current task through the actual path. An isolated mechanic, one content node, one state transition, or one successful subsystem operation is a seam probe unless that operation is itself the selected primary outcome.
+
 A completed accepted work is stronger evidence than a comprehensive process. Work MUST NOT scale to hundreds of interdependent records, content nodes, rules, generated assets, or equivalent semantic surface before a small representative slice produces the intended effect at acceptable authoring, validation, and maintenance cost. A legacy success proves its own path, not the fitness of a replacement path.
 
 ### EVID-4 — Evidence is limited to the claim it bears
@@ -272,7 +286,9 @@ Simulation and statistics MAY diagnose behavior, compare declared properties, or
 
 **Rule:** Work MUST begin from at least one accepted real input at the fidelity the first promise consumes. Synthetic fixtures and hypothetical payloads MAY test mechanics or falsify a mechanism, but MUST NOT authorize a canonical representation, generalized subsystem, repository-wide architecture, or backlog.
 
-One real input authorizes only a deliberately local, replaceable first path. Broader promises require materially different cases and `EVID-6`. A clean local first implementation is preferable to a speculative reusable layer.
+One real input authorizes only a deliberately local, replaceable first path. Broader promises require materially different cases and `EVID-6`. Early cases MAY use scenario-specific code, explicit branches, duplicated data, or other deliberately local special cases when they are bounded, correct, safe, visible, and cheaper to replace than a speculative abstraction. Agents MUST NOT introduce a generalized subsystem merely to remove repetition before materially different real pressure earns it under `EVID-6`.
+
+This permission does not excuse inconsistent authoritative state, hidden coupling, security or correctness defects, or duplicated logic whose current divergence is itself the bottleneck. A clean local first implementation is preferable to a speculative reusable layer, but local clarity and repair remain required.
 
 ### EVID-6 — Generalization follows materially different pressure
 
@@ -344,15 +360,19 @@ Deterministic tooling MAY validate receipt shape, freshness, reference closure, 
 
 Begin with the minimum provisional structure needed for the smallest coherent creation or revision slice. Legacy renders MAY provide source evidence, hypotheses, and evaluation cases; their prose organization does not define the new ontology. New creation, legacy migration, and downstream projection are independent claims requiring independent justification and acceptance even when one implementation may later support all three. Accepting one record-backed artifact does not automatically adopt its schema or demote accepted legacy artifacts.
 
-### REP-2 — Representation fitness uses an independent oracle
+### REP-2 — Representation and state-model fitness use an independent oracle
 
-**Trigger:** A shared record format, schema, ontology, state model, migration system, or renderer may constrain other work or independent consumers.
+**Trigger:** A shared record format, schema, ontology, persistent state model, simulator, deterministic consequence model, migration system, or renderer may constrain other work or independent consumers.
 
 **Rule:** Before adoption, a risk-bearing slice MUST prove the intended direction:
 
-> real authoring or genuine revision → inspectable proposed record → human-accepted primary artifact in the form its real consumer uses
+> real authoring or genuine revision → inspectable proposed record or state → human-accepted primary artifact or effect in the form its real consumer uses
 
 The primary artifact MAY be the structured record itself, a derived render, or an executable artifact. A second representation MUST NOT be required without a real consumer, and claimed consumer benefit MUST improve an actual consumer task.
+
+A category of explicit state or deterministic consequence becomes authoritative only when a current accepted real case requires it to persist independently of narration, coordinate multiple actors, turns, or systems, drive a deterministic or externally inspectable consequence—including uncertainty or failure—support recovery, or serve another named accepted consumer. The possibility that the domain or fictional world could contain the fact, object, relation, body part, garment, action, or edge case is not demand. Begin with the smallest local state and transition authority needed by the current case; broader physical or semantic simulation must earn generality under `EVID-6`.
+
+When an LLM participates, the accepted boundary MUST distinguish facts it may narrate freely, state changes it may authoritatively produce under the accepted runtime policy, changes it may only propose, and consequence classes governed by deterministic or human authority. The LLM MUST NOT cross that boundary merely by narrating a convenient success, failure, discovery, injury, movement, or other governed outcome. Conversely, deterministic state MUST NOT expand to control narrative detail that no current accepted consequence or consumer requires.
 
 The candidate representation MUST NOT choose or filter the target inventory, evaluation scope, fixtures, hard cases, or oracle used to validate its own adequacy. Derive them independently from accepted consumer tasks, semantic distinctions, authority states, preservation obligations, and source material selected without regard to what the representation already expresses. A representation-selected slice cannot validate that representation.
 
@@ -634,7 +654,7 @@ The namespaced 2026-08-22 edition line reset the former numeric identifiers. Cit
 5. recheck the bootstrap and reading triggers without automatically expanding always-loaded context;
 6. preserve an identifier when its subject remains the same and create a new identifier only for a distinct obligation;
 7. include an explicit supersession or migration mapping when rules are split, merged, deprecated, or reidentified; and
-8. identify every governed repository that requires reconciliation.
+8. identify the reconciliation class and, when an existing authoritative portfolio inventory names affected repositories, identify those repositories. The amendment MUST NOT require creating a new central inventory merely for this purpose; each repository that adopts the revision identifies and reconciles itself under `ADOPT-3`.
 
 Semantic identifiers are stable within an edition line: later revisions may clarify or strengthen them while preserving their subject. A deliberate major replacement MAY restructure identifiers through an explicit migration mapping; it MUST NOT pretend old citations retain unchanged meaning. Unique safeguards belong in their controlling rule, not in a second normative list of inherited failures.
 
