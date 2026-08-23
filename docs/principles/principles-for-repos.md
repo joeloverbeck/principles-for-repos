@@ -1,7 +1,9 @@
 # Principles for Repositories
 
-**Constitution revision:** 2026-08-23.1  
-**Status:** Complete replacement text in the namespaced 2026-08-22 edition line. This revision preserves every semantic rule identifier from revision 2026-08-22.3 and strengthens `PURP-2`, `PURP-4`, `WORK-3`, `EVID-3`, `EVID-5`, `REP-2`, and `ADOPT-4`. A repository adopts it only through the reconciliation required by `ADOPT-3`.
+**Constitution revision:** 2026-08-23.2  
+**Status:** Complete replacement text in the namespaced 2026-08-22 edition line. This revision preserves every semantic rule identifier from revision 2026-08-23.1 and strengthens `PURP-1`, `EVID-3`, `EVID-4`, `REP-2`, and `OPS-1`. It separates research or learning closure from completion of the chosen exercise artifact and gates externally governed fidelity promises on source authority, a bounded obligation topology, and hostile interaction evidence. A repository adopts it only through the reconciliation required by `ADOPT-3`.
+
+**Amendment basis and reconciliation:** Observed failures were a completed learning outcome retaining false completion debt, and an externally governed reimplementation scaling from a finite content inventory before its interpretation, exception, precedence, interaction, and oracle burden was understood. Legitimate safe paths remain for separately selected product outcomes, proportionate learning artifacts, explicit local interpretations, bounded source reconnaissance, disposable decision-only probes, and source domains without material cross-cutting interactions. Reconcile active purpose and outcome state, fidelity claims, evidence, representation scope, and execution readiness; no historical prose migration or new portfolio registry is required.
 
 ## 1. Purpose, scope, and requirements language
 
@@ -23,10 +25,10 @@ When this constitution requires a fact or decision to be recorded, the repositor
 
 The following block is normative routing text. Every adopting repository MUST copy it verbatim into the repository-root `CLAUDE.md`. `CLAUDE.md` is the real file; repository-root `AGENTS.md` MUST be a symlink to it. Repository-specific instructions may surround the block but MUST NOT alter it.
 
-<!-- BEGIN PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-08-23.1 -->
+<!-- BEGIN PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-08-23.2 -->
 ## Repository constitution
 
-This repository adopts `docs/principles/principles-for-repos.md`, revision **2026-08-23.1**, as binding. `CLAUDE.md` is the real root instruction file and `AGENTS.md` is its symlink. A namespace name below, such as `PURP`, means every constitutional rule whose identifier begins with that namespace and a hyphen.
+This repository adopts `docs/principles/principles-for-repos.md`, revision **2026-08-23.2**, as binding. `CLAUDE.md` is the real root instruction file and `AGENTS.md` is its symlink. A namespace name below, such as `PURP`, means every constitutional rule whose identifier begins with that namespace and a hyphen.
 
 ### Mandatory reading
 
@@ -35,6 +37,7 @@ Treat a reading trigger as active whenever there is reasonable doubt. A trigger 
 - Before founding, materially reorienting, or reconciling the repository; creating or materially revising repository foundations; or adopting a later constitutional revision: read the complete constitution.
 - Before accepting or activating work, applying an execution-ready or AFK label, opening an adjacent lane, or materially expanding scope: read `PURP`, `WORK`, and `OPS`.
 - Before adopting shared infrastructure, a schema, ontology, representation, persistent state model, simulator, corpus, evaluator, semantic gate, migration, generated surface, or generalized capability: read `EVID`, `SEM`, `REP`, and `GOV`.
+- Before accepting or substantially implementing fidelity to an external ruleset, protocol, standard, regulation, legacy behavior, compatibility target, or governed workflow: read `EVID`, `REP`, and `OPS`.
 - Before adding, merging, or redesigning a capability, pipeline, skill family, repository boundary, or human/agent workflow: read `BOUND`, `AGENT`, and `INT`.
 - Before cross-repository import, export, feedback, migration, private-data mounting, or shared identifiers: read `INT` and `BOUND`.
 - Before unattended continuation, a context handoff, repeated repair or review, or continuation near an appetite or allocation boundary: read `AGENT`, `WORK`, and `OPS`.
@@ -51,10 +54,10 @@ Human selection authorizes priority and a bounded appetite. It does not by itsel
 
 ### Immediate stop-and-read signals
 
-Stop before further discretionary implementation when any of the following appears: a missing input or undefined semantic oracle; an unapproved capability class; a substantial candidate mechanism proceeding without the comparison required by `PURP-4`; a second independently invocable or abandonable pipeline; uncontrolled change fan-out; a non-convergence or resource tripwire; appetite exhaustion or an outstanding terminal decision; ambiguous acceptance or publication scope; or a conflict whose governing rule has not been resolved.
+Stop before further discretionary implementation when any of the following appears: a missing input or undefined semantic oracle; an externally governed fidelity promise missing the source set, ambiguity authority, fidelity obligation topology, independent oracle, or hostile-slice definition required by `OPS-1`, `REP-2`, and `EVID-3`; an unapproved capability class; a substantial candidate mechanism proceeding without the comparison required by `PURP-4`; a second independently invocable or abandonable pipeline; uncontrolled change fan-out; a non-convergence or resource tripwire; appetite exhaustion or an outstanding terminal decision; ambiguous acceptance or publication scope; or a conflict whose governing rule has not been resolved.
 
 If the applicable constitutional text cannot be located or read, substantive work is not authorized. Ambiguity preserves the safeguard and requires a human decision; it does not grant permission.
-<!-- END PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-08-23.1 -->
+<!-- END PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-08-23.2 -->
 
 ## 3. Normative definitions
 
@@ -73,6 +76,10 @@ If the applicable constitutional text cannot be located or read, substantive wor
 **Consumer** is a current accepted use, human decision, operational path, or bounded decision-bearing experiment that requires an output at a declared fidelity. A roadmap, architecture diagram, schema, issue, or future pipeline authored merely to exercise proposed supply is not a consumer.
 
 **Decision atom** is a semantic commitment that can be accepted or rejected independently without contradicting another accepted commitment.
+
+**Externally governed fidelity promise** is a claim that a repository will reproduce, conform to, or remain compatible with behavior controlled by a source set outside the repository's own design authority, such as a rulebook, protocol, formal standard, law or regulation, published interface or file format, or legacy system behavior.
+
+**Fidelity obligation topology** is a coarse, source-derived map of the behavioral and adjudication families that determine an externally governed fidelity promise: controlling sources and precedence, base behaviors, exception classes, timing and lifecycle boundaries, persistent modifiers, optional or compound continuations, cross-rule interactions, unresolved ambiguity classes, and the oracles needed to decide them. It estimates obligation shape and burden; it is not an exhaustive state-space or pairwise-interaction matrix unless the accepted claim independently requires one.
 
 **Independent pipeline** is an invocable path from accepted real input through decision or semantic authority and side effects to a primary output, with its own acceptance or failure behavior and a coherent release, parking, removal, or abandonment decision. A function, phase, UI, library, or handoff is not an independent pipeline merely because it is a step.
 
@@ -139,6 +146,10 @@ The unqualified word `validator` MUST NOT hide which role is intended. Mechanica
 **Trigger:** A repository is founded, activated after dormancy, or materially reoriented.
 
 **Rule:** The repository MUST name its purpose class—income-seeking, necessary support, personal utility, research or learning, or recreation—together with the benefit that would justify continued investment, its initial appetite, the event that permits expansion, and the work it displaces. Before founding, reactivation, or material reorientation, the acceptance authority MUST name every other repository it governs that has not reached an accepted primary artifact satisfying its selected primary outcome and is not explicitly parked or abandoned, then state which unfinished work this repository displaces and why the trade is intended. The classes are not a moral ranking. A recreational or speculative repository MUST NOT silently consume enterprise-scale resources, and an income-seeking label is not evidence of market value.
+
+A research or learning purpose MUST name the transferable question, competency, or evidence sought and the condition that closes that outcome. Selecting an exercise, benchmark, port, replica, or borrowed product as the learning vehicle does not by itself select completion of that artifact as a primary outcome. The closure evidence MAY be a completed artifact when completion is expressly selected as proportionate proof of the learning outcome; otherwise, once the named learning outcome closes, unfinished vehicle work creates no residual completion obligation.
+
+When a research or learning outcome and any non-learning primary outcome are both intended, each MUST be stated separately with its own consumer or human effect, acceptance evidence, appetite, expansion event, and abandonment decision. Success, failure, or closure of one does not decide the other. Continuing toward completion of the learning vehicle after the learning outcome closes is a material reorientation unless completion remains authorized by another separately selected primary outcome.
 
 Founding a rewrite, spin-off, replacement, upstream extraction, or other repository that materially continues the same premise, selected primary outcome, product promise, or unresolved experiment MUST carry forward the consumed appetite and every outstanding terminal decision that concern that continuity. A new repository, codebase, language, presentation layer, renamed mechanism, or cosmetically narrower slice does not by itself reset them. The carryover ends only when the acceptance authority records a materially different primary claim or terminal decision; another locally successful increment does not discharge the old decision. A genuinely independent product or pipeline split under `BOUND-2`, including a prerequisite producer selected under `PURP-5`, MAY receive its own appetite when it has its own human-selected primary outcome and abandonment decision, but the originating or parked consumer's state remains recorded and is not silently discharged.
 
@@ -262,9 +273,11 @@ Unless a research artifact is itself the accepted primary outcome, the experimen
 
 ### EVID-3 — Produce the artifact before the system around it
 
-**Trigger:** A general system, workflow, framework, catalog, large generated network, or semantic scale-up is proposed.
+**Trigger:** A general system, workflow, framework, catalog, large generated network, semantic scale-up, or externally governed fidelity promise is proposed.
 
 **Rule:** First produce or materially revise a real primary artifact or substantial risk-bearing slice through the proposed path. The slice MUST exercise the actual authoring, semantic, testing, runtime, and presentation risks that bear the claim. When look, feel, motion, latency, readability, interaction, or another presentation quality is material, the slice MUST reach enough fidelity to judge it; a misleading debugging abstraction is not evidence.
+
+For an externally governed fidelity promise, the first acceptance-bearing slice MUST be selected from independently derived hard cases and be hostile to the proposed representation or execution model. Where the fidelity obligation topology contains material cross-cutting interactions, the slice MUST exercise at least one such interaction through the real authoring, authority, execution, and oracle path. A tutorial, known script, simple scalar adjustment, isolated rule, per-item transcription milestone, or happy-path example is a seam probe unless it is itself the selected primary outcome. This requirement MUST NOT manufacture interactions absent from the governing source; the hostile slice is proportionate to the actual topology.
 
 For an experiential, interactive, or authoring-facing primary outcome, the slice MUST permit the human to complete or intentionally terminate a bounded current task through the actual path. An isolated mechanic, one content node, one state transition, or one successful subsystem operation is a seam probe unless that operation is itself the selected primary outcome.
 
@@ -275,6 +288,8 @@ A completed accepted work is stronger evidence than a comprehensive process. Wor
 **Trigger:** A test, prototype, benchmark, component, review, simulation, metric, or end-to-end probe is offered as evidence.
 
 **Rule:** Distinguish a **seam probe**, which proves that real input can cross a boundary and produce some real output, from an **acceptance-bearing vertical slice**, which proves that the path can express, produce, validate, and operationally sustain the smallest accepted real demand with its required configurations, populations, controls, scale, provenance, refusal behavior, and verdict path. Disconnected demonstrations MUST NOT accumulate into proof of stack, platform, framework, product-line, or product fitness.
+
+Evidence of source fidelity and evidence of consumer utility are separate claims. Reproducing selected source behavior does not establish that the implementation is useful, usable, maintainable, or worth its burden; helping a consumer does not establish fidelity to the governing source. When both claims justify the repository, each MUST have its own acceptance evidence and failure disposition. The acceptance authority MAY accept one and reject, narrow, park, or abandon the other without creating a duty to continue.
 
 When the distinction affects priority or adoption, classify a prototype or experiment in its existing authoritative issue or decision as **product-bearing** or **decision-only** before implementation or, for an existing artifact, before treating its output as progress. A decision-only experiment exists to answer a named decision. It MAY be disposable and MAY require high presentation or operational fidelity, but its acceptance authorizes only the claim and decision it was designed to bear. It MUST NOT be counted as progress toward a downstream primary artifact, prerequisite readiness, or a reusable product merely because it is polished, extensive, expensive, or shaped like the eventual product. Later promotion of its implementation requires separate satisfaction of the applicable real-input, authority, acceptance, boundary, and publication rules; implementation inertia is not promotion.
 
@@ -376,7 +391,9 @@ When an LLM participates, the accepted boundary MUST distinguish facts it may na
 
 The candidate representation MUST NOT choose or filter the target inventory, evaluation scope, fixtures, hard cases, or oracle used to validate its own adequacy. Derive them independently from accepted consumer tasks, semantic distinctions, authority states, preservation obligations, and source material selected without regard to what the representation already expresses. A representation-selected slice cannot validate that representation.
 
-For a finite target, map the complete declared inventory and record every unmapped obligation as a representation deficit before adoption. For an open-ended target, declare the bounded inventory actually challenged and the unproven remainder. Include known hard cases and material expected to strain or break the representation. Identity coverage or a per-record receipt does not establish that the underlying source material is accepted, adequately researched, uncontaminated, or fit for the decisions claimed.
+For a finite target, map the complete declared inventory and record every unmapped obligation as a representation deficit before adoption. For an externally governed fidelity promise, that inventory MUST describe behavioral obligations, not only named source items. It MUST include the controlling sources, base behavior families, exception classes, precedence, timing and lifecycle boundaries, persistent modifiers, optional or compound continuations, and material interaction classes identified by the fidelity obligation topology; unresolved interpretations and untested interaction classes remain explicit deficits. A complete transcription or one test or receipt per card, endpoint, command, section, file, or other named item does not establish fidelity while cross-cutting obligations remain unrepresented or lack an independent oracle. The fidelity obligation topology MUST remain coarse but sufficient to expose material semantic, adjudication, authoring, and verification burden; it MUST NOT become an exhaustive pairwise matrix or state-space enumeration unless the accepted claim, safety case, or formal standard independently requires that stronger proof.
+
+For an open-ended target, declare the bounded inventory actually challenged and the unproven remainder. Include known hard cases and material expected to strain or break the representation. Identity coverage or a per-record receipt does not establish that the underlying source material is accepted, adequately researched, uncontaminated, or fit for the decisions claimed.
 
 A disposable local representation MAY precede this proof only when it makes no adequacy or reuse claim, has no external consumer or dependent infrastructure, remains explicitly replaceable, and cannot define its own oracle or validation scope. Reconciliation, synchronization, invalidation, migration, authoring, and validation obligations created by the representation count against its fitness. Parsing a legacy render does not prove the new authoring direction.
 
@@ -512,7 +529,13 @@ The clock boundary alone does not force a stop when this state exists and no tri
 
 **Rule:** Establish that supplied inputs contain the information required for the promised outputs. Identify the finite representation or oracle where one exists, semantic authority, uncertainty behavior, smallest acceptance-bearing increment, appetite, stop conditions, and safe publication boundary. Where repeated human judgment will be a binding oracle, execution readiness also requires the cumulative unit and ceiling mandated by `EVID-8`.
 
-Apply this gate whenever work involves unrestricted language, semantic scoring or gating, a shared abstraction, parser, DSL, ontology, framework, controller, model, migration, cross-cutting validator, large generated surface, session-spanning work, or intended default-branch publication. If any required answer is missing, the task is not ready. A label or detailed issue body cannot manufacture feasibility.
+When the promised output includes an externally governed fidelity promise, execution readiness additionally requires the exact controlling source set and revisions or equivalent immutable identities; precedence among those sources; the named authority or decision rule for ambiguity; failure behavior when no supported interpretation can be established; and an independent fidelity oracle. Derive and accept a fidelity obligation topology independently of the candidate architecture, then estimate implementation, authoring, adjudication, testing, review, and maintenance burden against appetite. Independently select the first hostile slice and its acceptance criteria under `EVID-3`. Counts of cards, rules, sections, endpoints, commands, files, or other named items are not scope estimates when exceptions or interactions multiply obligations.
+
+Unresolved source ambiguity blocks an unqualified fidelity claim. The acceptance authority MAY ratify a clearly labeled local interpretation, variant, or reduced compatibility target and continue within that narrower claim; it MUST NOT present that choice as source-verified fidelity.
+
+Before the source set and fidelity obligation topology are accepted and the hostile slice is selected, only bounded source reconciliation, research, disposable local experiments, and decision-only probes MAY proceed. Their implementation MUST NOT gain dependent infrastructure, become canonical product machinery, authorize a generalized engine, DSL, framework, or inventory-scale product transcription or implementation, or count as product progress. Decision artifacts such as accepted source identities, ambiguity rulings, and the topology MAY become authoritative for the feasibility decision. This reconnaissance MAY be as deep as necessary within its appetite to discover the obligation surface; its implementation remains replaceable and subordinate to the decision.
+
+Apply this gate whenever work involves unrestricted language, semantic scoring or gating, an externally governed fidelity promise, a shared abstraction, parser, DSL, ontology, framework, controller, model, migration, cross-cutting validator, large generated surface, session-spanning work, or intended default-branch publication. If any required answer is missing, the task is not ready. A label or detailed issue body cannot manufacture feasibility.
 
 ### OPS-2 — Missing inputs and new capability classes require re-ratification
 
