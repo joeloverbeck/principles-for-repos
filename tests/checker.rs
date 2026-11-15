@@ -10,6 +10,21 @@ static NEXT: AtomicUsize = AtomicUsize::new(0);
 struct Repository(PathBuf);
 
 impl Repository {
+    fn candidate() -> Self {
+        let repo = Self::current();
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        for entry in fs::read_dir(root.join("docs/principles")).unwrap() {
+            let entry = entry.unwrap();
+            fs::copy(
+                entry.path(),
+                repo.0.join("docs/principles").join(entry.file_name()),
+            )
+            .unwrap();
+        }
+        fs::copy(root.join("CLAUDE.md"), repo.0.join("CLAUDE.md")).unwrap();
+        repo
+    }
+
     fn current() -> Self {
         let path = std::env::temp_dir().join(format!(
             "principles-checker-{}-{}",
@@ -89,6 +104,206 @@ impl Repository {
         .join(", ");
         self.replace(&source[start..finish], &format!("{begin}\n### Mandatory reading\n\n- Before founding: read the complete constitution.\n- Before accepting or activating: read `PUB-1`.\n- Before using a test: read `PUB-1`.\n- Before merge, release: read `AUTH-1`, `AUTH-2`, `AUTH-3`, `PUB-1`.\n- Before other work: read {ids}.\n{end}"));
     }
+}
+
+#[test]
+fn a_listed_module_must_exist() {
+    let repo = Repository::candidate();
+    fs::remove_file(repo.0.join("docs/principles/integration.md")).unwrap();
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(2));
+    let errors = String::from_utf8(output.stderr).unwrap();
+    assert!(
+        errors.contains("cannot read module integration.md"),
+        "{errors}"
+    );
+}
+
+#[test]
+fn an_available_module_needs_a_core_trigger() {
+    let repo = Repository::candidate();
+    let source = fs::read_to_string(repo.0.join(CORE)).unwrap();
+    let row = source
+        .lines()
+        .find(|line| line.starts_with("| `integration.md`"))
+        .unwrap();
+    repo.replace(&format!("{row}\n"), "");
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(2));
+    let errors = String::from_utf8(output.stderr).unwrap();
+    assert!(
+        errors.contains("module integration.md has no core trigger"),
+        "{errors}"
+    );
+}
+
+#[test]
+fn complete_candidate_counts_all_modules_but_keeps_reference_core_only() {
+    let repo = Repository::candidate();
+    let output = repo.check(CURRENT);
+    assert_eq!(
+        output.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    assert!(
+        stdout.contains("reference: 31997 bytes (~8000 tokens), previous 94528, delta -62531"),
+        "{stdout}"
+    );
+    assert!(stdout.contains("added rules: EVAL-1, EVAL-2, FID-1, FID-2, FID-3, FID-4, LONG-1, SEARCH-1, SEARCH-2, SEARCH-3, SEARCH-4, SEARCH-5, SIM-1, SIM-2, SIM-3, SIM-4\n"), "{stdout}");
+    assert!(stdout.contains("removed rules: EVID-10\n"), "{stdout}");
+    // Sum the complete files directly, independently of rule/table parsing.
+    let bytes: u64 = fs::read_dir(repo.0.join("docs/principles"))
+        .unwrap()
+        .map(|entry| entry.unwrap().metadata().unwrap().len())
+        .sum();
+    assert!(
+        stdout.contains(&format!("whole text: {bytes} bytes")),
+        "{stdout}"
+    );
+}
+
+#[test]
+fn the_master_bootstrap_adopts_its_complete_module_supply() {
+    let repo = Repository::candidate();
+    repo.replace(
+        ", `integration.md`, `longitudinal.md`.",
+        ", `longitudinal.md`.",
+    );
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(2));
+    let errors = String::from_utf8(output.stderr).unwrap();
+    assert!(
+        errors.contains("master bootstrap adopted modules differ from core module supply"),
+        "{errors}"
+    );
+}
+
+#[test]
+fn an_empty_supply_cannot_leave_modules_adopted() {
+    let repo = Repository::candidate();
+    let source = fs::read_to_string(repo.0.join(CORE)).unwrap();
+    for row in source
+        .lines()
+        .filter(|line| line.starts_with("| `") && line.contains(".md` |"))
+    {
+        let filename = row.split('`').nth(1).unwrap();
+        fs::remove_file(repo.0.join("docs/principles").join(filename)).unwrap();
+        repo.replace(&format!("{row}\n"), "");
+    }
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(2));
+    let errors = String::from_utf8(output.stderr).unwrap();
+    assert!(
+        errors.contains("master bootstrap adopted modules differ from core module supply"),
+        "{errors}"
+    );
+    let adoption = source
+        .lines()
+        .find(|line| line.starts_with("Adopted modules: "))
+        .unwrap();
+    repo.replace(adoption, "Adopted modules: none.");
+    let output = repo.check(CURRENT);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+}
+
+#[test]
+fn rejects_empty_module_trigger_wrong_namespace_and_duplicate_ids() {
+    let repo = Repository::candidate();
+    let source = fs::read_to_string(repo.0.join(CORE)).unwrap();
+    let row = source
+        .lines()
+        .find(|line| line.starts_with("| `integration.md`"))
+        .unwrap();
+    repo.replace(row, "| `integration.md` | `INT` | |");
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(
+        String::from_utf8_lossy(&output.stderr).contains("missing or malformed module trigger")
+    );
+
+    let repo = Repository::candidate();
+    repo.replace(
+        "| `integration.md` | `INT` |",
+        "| `integration.md` | `OTHER` |",
+    );
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(
+        String::from_utf8_lossy(&output.stderr)
+            .contains("module namespace OTHER contains rule INT-1")
+    );
+
+    let repo = Repository::candidate();
+    let path = repo.0.join("docs/principles/integration.md");
+    let text = fs::read_to_string(&path).unwrap();
+    fs::write(path, text.replace("### INT-2 —", "### INT-1 —")).unwrap();
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&output.stderr).contains("duplicate rule INT-1"));
+}
+
+#[test]
+fn module_table_cells_require_the_documented_backticks() {
+    let repo = Repository::candidate();
+    repo.replace("| `integration.md` | `INT` |", "| `integration.md` | INT |");
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&output.stderr).contains("invalid module declaration"));
+}
+
+#[test]
+fn a_previous_modular_revision_includes_its_module_bytes_and_ids() {
+    let repo = Repository::candidate();
+    // Keep exactly the actual candidate in a temporary local tag to exercise
+    // the next amendment's comparison; this does not create a release tag.
+    for args in [
+        vec!["add", "docs/principles", "CLAUDE.md"],
+        vec![
+            "-c",
+            "user.name=Checker test",
+            "-c",
+            "user.email=checker@example.invalid",
+            "commit",
+            "--quiet",
+            "-m",
+            "Actual candidate comparison fixture",
+        ],
+        vec!["tag", "candidate-comparison"],
+    ] {
+        let output = Command::new("git")
+            .current_dir(&repo.0)
+            .args(args)
+            .output()
+            .unwrap();
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
+    let output = repo.check("candidate-comparison");
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    assert!(
+        stdout.contains("added rules: (none)\nremoved rules: (none)"),
+        "{stdout}"
+    );
+    let whole = stdout
+        .lines()
+        .find(|line| line.starts_with("whole text:"))
+        .unwrap();
+    assert!(whole.ends_with("delta +0"), "{whole}");
 }
 
 impl Drop for Repository {
