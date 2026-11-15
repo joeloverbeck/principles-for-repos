@@ -142,16 +142,8 @@ impl Publication<'_> {
                 "revision tag already exists; do not merge or overwrite it",
             )?;
         }
-        let logs = verify(self.previous, &snapshot)?;
+        let logs = verify(self.previous, &snapshot, Some(self))?;
         run("git", &["diff", "--check", self.base, self.head])?;
-        fs::write(
-            logs.join("publication.txt"),
-            format!(
-                "pr={}\nbase={}\nacceptance_comment={}\n",
-                self.pr, self.base, self.comment
-            ),
-        )
-        .map_err(|e| e.to_string())?;
         self.check_remote()?;
         snapshot.unchanged()?;
         run(
@@ -264,7 +256,11 @@ impl Snapshot {
     }
 }
 
-fn verify(previous: &str, snapshot: &Snapshot) -> Result<PathBuf> {
+fn verify(
+    previous: &str,
+    snapshot: &Snapshot,
+    publication: Option<&Publication<'_>>,
+) -> Result<PathBuf> {
     let previous_ref = format!("refs/tags/{previous}^{{commit}}");
     let previous_commit = run("git", &["rev-parse", "--verify", &previous_ref])?;
     let stamp = SystemTime::now()
@@ -281,6 +277,16 @@ fn verify(previous: &str, snapshot: &Snapshot) -> Result<PathBuf> {
         ),
     )
     .map_err(|e| e.to_string())?;
+    if let Some(publication) = publication {
+        fs::write(
+            logs.join("publication.txt"),
+            format!(
+                "pr={}\nbase={}\nacceptance_comment={}\n",
+                publication.pr, publication.base, publication.comment
+            ),
+        )
+        .map_err(|e| e.to_string())?;
+    }
     eprintln!("verification logs: {}", logs.display());
     let checks: &[(&str, &str, &[&str])] = &[
         ("fmt", "cargo", &["fmt", "--check"]),
@@ -355,7 +361,7 @@ fn execute() -> Result<()> {
     let root = run("git", &["rev-parse", "--show-toplevel"])?;
     env::set_current_dir(root).map_err(|e| e.to_string())?;
     match args.iter().map(String::as_str).collect::<Vec<_>>().as_slice() {
-        ["verify", previous] => { verify(previous, &Snapshot::read()?)?; Ok(()) },
+        ["verify", previous] => { verify(previous, &Snapshot::read()?, None)?; Ok(()) },
         ["publish", pr, head, base, comment, previous, revision @ ..] if revision.len() <= 1 => Publication { pr, head, base, comment, previous, revision: revision.first().copied() }.publish(),
         _ => Err("usage: cargo run --bin repo -- verify <previous-tag>\n       cargo run --bin repo -- publish <pr> <accepted-head> <reviewed-base> <acceptance-comment-id> <previous-tag> [revision]".into()),
     }

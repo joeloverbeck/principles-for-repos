@@ -193,6 +193,34 @@ fn verification_failure_stops_before_later_checks() {
 }
 
 #[test]
+fn a_failed_publication_check_retains_the_reviewed_base() {
+    let case = Case::new();
+    let result = case.run(
+        &[
+            "publish",
+            "8",
+            &"a".repeat(40),
+            &"b".repeat(40),
+            "123",
+            "2026-09-30.1",
+        ],
+        Some("cargo fmt"),
+    );
+    assert!(!result.status.success());
+    let attempt = fs::read_dir(case.0.join("target/repo-checks"))
+        .unwrap()
+        .next()
+        .unwrap()
+        .unwrap()
+        .path();
+    let metadata = fs::read_to_string(attempt.join("publication.txt"))
+        .expect("failed attempt must retain publication identities");
+    assert!(metadata.contains(&format!("base={}", "b".repeat(40))));
+    assert!(metadata.contains("pr=8\n"));
+    assert!(metadata.contains("acceptance_comment=123\n"));
+}
+
+#[test]
 fn publication_runs_verification_before_merging_the_exact_head() {
     let case = Case::new();
     let result = case.run(
