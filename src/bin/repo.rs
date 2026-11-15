@@ -265,10 +265,8 @@ impl Snapshot {
 }
 
 fn verify(previous: &str, snapshot: &Snapshot) -> Result<PathBuf> {
-    let previous_commit = run(
-        "git",
-        &["rev-parse", "--verify", &format!("{previous}^{{commit}}")],
-    )?;
+    let previous_ref = format!("refs/tags/{previous}^{{commit}}");
+    let previous_commit = run("git", &["rev-parse", "--verify", &previous_ref])?;
     let stamp = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_err(|e| e.to_string())?
@@ -311,7 +309,7 @@ fn verify(previous: &str, snapshot: &Snapshot) -> Result<PathBuf> {
                 "reading-checker",
                 "--",
                 "--previous",
-                &previous_commit,
+                previous,
             ],
         ),
         ("whitespace", "git", &["diff", "--check", "HEAD^"]),
@@ -333,7 +331,11 @@ fn verify(previous: &str, snapshot: &Snapshot) -> Result<PathBuf> {
                 return Err(format!("{name} failed; see {}", logs.display()));
             }
         }
-        snapshot.unchanged()
+        snapshot.unchanged()?;
+        require(
+            run("git", &["rev-parse", "--verify", &previous_ref])? == previous_commit,
+            "comparison tag changed during verification",
+        )
     })();
     fs::write(
         logs.join("result.txt"),
