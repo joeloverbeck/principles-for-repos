@@ -1,0 +1,223 @@
+use std::fs;
+use std::path::PathBuf;
+use std::process::{Command, Output};
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+const CORE: &str = "docs/principles/principles-for-repos.md";
+const CURRENT: &str = "2026-09-30.1";
+static NEXT: AtomicUsize = AtomicUsize::new(0);
+
+struct Repository(PathBuf);
+
+impl Repository {
+    fn current() -> Self {
+        let path = std::env::temp_dir().join(format!(
+            "principles-checker-{}-{}",
+            std::process::id(),
+            NEXT.fetch_add(1, Ordering::Relaxed)
+        ));
+        let cloned = Command::new("git")
+            .args(["clone", "--quiet", "--shared", "--no-checkout"])
+            .arg(env!("CARGO_MANIFEST_DIR"))
+            .arg(&path)
+            .output()
+            .unwrap();
+        assert!(
+            cloned.status.success(),
+            "{}",
+            String::from_utf8_lossy(&cloned.stderr)
+        );
+        let source = Command::new("git")
+            .current_dir(&path)
+            .args(["show", &format!("{CURRENT}:{CORE}")])
+            .output()
+            .unwrap();
+        assert!(source.status.success());
+        fs::create_dir_all(path.join("docs/principles")).unwrap();
+        fs::write(path.join(CORE), &source.stdout).unwrap();
+        // The historical tag predates CLAUDE.md; use its exact canonical block
+        // inside the instruction file as an adopter would.
+        fs::write(path.join("CLAUDE.md"), &source.stdout).unwrap();
+        Self(path)
+    }
+
+    fn check(&self, previous: &str) -> Output {
+        Command::new(env!("CARGO_BIN_EXE_reading-checker"))
+            .current_dir(&self.0)
+            .args(["--previous", previous])
+            .output()
+            .unwrap()
+    }
+
+    fn replace(&self, old: &str, new: &str) {
+        let source = fs::read_to_string(self.0.join(CORE)).unwrap();
+        assert!(source.contains(old));
+        let changed = source.replace(old, new);
+        fs::write(self.0.join(CORE), &changed).unwrap();
+        fs::write(self.0.join("CLAUDE.md"), &changed).unwrap();
+    }
+}
+
+impl Drop for Repository {
+    fn drop(&mut self) {
+        fs::remove_dir_all(&self.0).unwrap();
+    }
+}
+
+#[test]
+fn measures_tagged_revision_and_rejects_its_excess_reading() {
+    let repo = Repository::current();
+    let output = repo.check(CURRENT);
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    assert!(stdout.contains("accept: 45520 bytes"), "{stdout}");
+    assert!(stdout.contains("evidence: 30780 bytes"), "{stdout}");
+    assert!(stdout.contains("merge: 8611 bytes"), "{stdout}");
+    assert!(stdout.contains("definitions: 9617 bytes"), "{stdout}");
+    assert!(
+        stdout.contains("reference: 94528 bytes (~23632 tokens), previous 94528, delta +0"),
+        "{stdout}"
+    );
+    assert!(stdout.contains("bootstrap: 5062 bytes"), "{stdout}");
+    assert!(stdout.contains("whole text: 156372 bytes"), "{stdout}");
+    // The interview's 94,583 includes this following section heading in its
+    // standalone AGENT-5 count. Keep that quoted baseline pinned while exposing
+    // the 55-byte difference from the specified next-heading boundary.
+    let reference: usize = stdout
+        .lines()
+        .find_map(|line| line.strip_prefix("reference: "))
+        .unwrap()
+        .split_whitespace()
+        .next()
+        .unwrap()
+        .parse()
+        .unwrap();
+    let source = fs::read_to_string(repo.0.join(CORE)).unwrap();
+    let following_heading = source
+        .lines()
+        .find(|line| line.starts_with("## 12. Implementation,"))
+        .unwrap();
+    assert_eq!(reference + following_heading.len() + 2, 94_583);
+    assert_eq!(output.status.code(), Some(1));
+    assert_eq!(
+        String::from_utf8(output.stderr).unwrap(),
+        "FAIL: reference reading 94528 exceeds 32000 bytes\n"
+    );
+}
+
+#[test]
+fn compares_identifiers_with_an_independent_tag_heading_census() {
+    let repo = Repository::current();
+    let output = repo.check("2026-08-27.2");
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    // Independently inspected with `git show TAG:docs/principles/principles-for-repos.md`
+    // and `rg '^### [A-Z]+-[0-9]+'`: both real revisions have the same 59 IDs.
+    assert!(stdout.contains("added rules: (none)"), "{stdout}");
+    assert!(stdout.contains("removed rules: (none)"), "{stdout}");
+
+    // One renamed heading demonstrates that empty historical differences are not
+    // merely an always-empty report. Namespace references remain valid.
+    repo.replace("### WORK-6 —", "### WORK-7 —");
+    let output = repo.check(CURRENT);
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    assert!(stdout.contains("added rules: WORK-7"), "{stdout}");
+    assert!(stdout.contains("removed rules: WORK-6"), "{stdout}");
+}
+
+#[test]
+fn rejects_a_bootstrap_one_byte_over_its_ceiling() {
+    let repo = Repository::current();
+    repo.replace("Reasonable doubt activates", "Reasonable  doubt activates");
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(1));
+    let errors = String::from_utf8(output.stderr).unwrap();
+    assert!(
+        errors.contains("FAIL: bootstrap 5063 exceeds 5062 bytes"),
+        "{errors}"
+    );
+}
+
+#[test]
+fn a_full_constitution_trigger_does_not_hide_an_unnamed_rule() {
+    let repo = Repository::current();
+    repo.replace(": read `AUTH` and `PUB`.", ": read `AUTH`.");
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(1));
+    let errors = String::from_utf8(output.stderr).unwrap();
+    assert!(
+        errors.contains("FAIL: no reading trigger names PUB-1"),
+        "{errors}"
+    );
+}
+
+#[test]
+fn rejects_an_instruction_bootstrap_different_from_the_core() {
+    let repo = Repository::current();
+    let path = repo.0.join("CLAUDE.md");
+    let instructions = fs::read_to_string(&path).unwrap();
+    fs::write(
+        path,
+        instructions.replace("Reasonable doubt activates", "Any doubt activates"),
+    )
+    .unwrap();
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(1));
+    let errors = String::from_utf8(output.stderr).unwrap();
+    assert!(
+        errors.contains("FAIL: CLAUDE.md bootstrap differs from the core"),
+        "{errors}"
+    );
+}
+
+#[test]
+fn overlapping_routes_count_a_rule_once_and_can_pass_the_mechanical_checks() {
+    let repo = Repository::current();
+    let source = fs::read_to_string(repo.0.join(CORE)).unwrap();
+    for prefix in ["- Before accepting or activating", "- Before using a test"] {
+        let line = source
+            .lines()
+            .find(|line| line.starts_with(prefix))
+            .unwrap();
+        let (event, _) = line.split_once(": read ").unwrap();
+        repo.replace(line, &format!("{event}: read `PUB-1`."));
+    }
+    // This intentionally under-routed copy exercises mechanics, not semantic
+    // adequacy or a proposed amendment. Other real triggers still name all IDs.
+    let output = repo.check(CURRENT);
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    assert!(stdout.contains("accept: 1407 bytes"), "{stdout}");
+    assert!(stdout.contains("evidence: 1407 bytes"), "{stdout}");
+    assert!(
+        stdout.contains("reference: 18228 bytes (~4557 tokens), previous 94528, delta -76300"),
+        "{stdout}"
+    );
+    assert_eq!(
+        output.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(output.stderr.is_empty());
+}
+
+#[test]
+fn missing_event_and_unknown_nonreference_trigger_fail_closed() {
+    let repo = Repository::current();
+    repo.replace("- Before using a test", "- Before evaluating a test");
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(
+        String::from_utf8(output.stderr)
+            .unwrap()
+            .contains("expected one evidence reading trigger")
+    );
+
+    let repo = Repository::current();
+    repo.replace(": read `ADOPT`.", ": read `MISSING-1`.");
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(
+        String::from_utf8(output.stderr)
+            .unwrap()
+            .contains("unknown reading reference MISSING-1")
+    );
+}
