@@ -56,6 +56,39 @@ impl Repository {
         fs::write(self.0.join(CORE), &changed).unwrap();
         fs::write(self.0.join("CLAUDE.md"), &changed).unwrap();
     }
+
+    fn compact_test_routes(&self) {
+        let source = fs::read_to_string(self.0.join(CORE)).unwrap();
+        let begin = "<!-- BEGIN PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-09-30.1 -->";
+        let end = "<!-- END PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-09-30.1 -->";
+        let start = source.find(begin).unwrap();
+        let finish = source.find(end).unwrap() + end.len();
+        // These counts are the independently inspected tagged heading census.
+        // Only routing is artificial; every measured rule and definition byte
+        // remains the real input. This is not an amendment candidate.
+        let ids = [
+            ("AUTH", 3),
+            ("PURP", 6),
+            ("WORK", 6),
+            ("EVID", 10),
+            ("SEM", 2),
+            ("REP", 3),
+            ("BOUND", 5),
+            ("INT", 4),
+            ("AGENT", 5),
+            ("OPS", 7),
+            ("PUB", 1),
+            ("GOV", 3),
+            ("ADOPT", 4),
+        ]
+        .into_iter()
+        .flat_map(|(namespace, count)| {
+            (1..=count).map(move |number| format!("`{namespace}-{number}`"))
+        })
+        .collect::<Vec<_>>()
+        .join(", ");
+        self.replace(&source[start..finish], &format!("{begin}\n### Mandatory reading\n\n- Before founding: read the complete constitution.\n- Before accepting or activating: read `PUB-1`.\n- Before using a test: read `PUB-1`.\n- Before merge, release: read `AUTH-1`, `AUTH-2`, `AUTH-3`, `PUB-1`.\n- Before other work: read {ids}.\n{end}"));
+    }
 }
 
 impl Drop for Repository {
@@ -98,10 +131,10 @@ fn measures_tagged_revision_and_rejects_its_excess_reading() {
         .unwrap();
     assert_eq!(reference + following_heading.len() + 2, 94_583);
     assert_eq!(output.status.code(), Some(1));
-    assert_eq!(
-        String::from_utf8(output.stderr).unwrap(),
-        "FAIL: reference reading 94528 exceeds 32000 bytes\n"
-    );
+    let errors = String::from_utf8(output.stderr).unwrap();
+    assert!(errors.starts_with("FAIL: reference reading 94528 exceeds 32000 bytes\n"));
+    assert!(errors.contains("FAIL: no reading trigger directly names:"));
+    assert_eq!(errors.lines().count(), 2);
 }
 
 #[test]
@@ -139,14 +172,12 @@ fn rejects_a_bootstrap_one_byte_over_its_ceiling() {
 #[test]
 fn a_full_constitution_trigger_does_not_hide_an_unnamed_rule() {
     let repo = Repository::current();
-    repo.replace(": read `AUTH` and `PUB`.", ": read `AUTH`.");
+    repo.compact_test_routes();
+    repo.replace(", `GOV-3`", "");
     let output = repo.check(CURRENT);
     assert_eq!(output.status.code(), Some(1));
     let errors = String::from_utf8(output.stderr).unwrap();
-    assert!(
-        errors.contains("FAIL: no reading trigger names PUB-1"),
-        "{errors}"
-    );
+    assert_eq!(errors, "FAIL: no reading trigger directly names: GOV-3\n");
 }
 
 #[test]
@@ -171,15 +202,7 @@ fn rejects_an_instruction_bootstrap_different_from_the_core() {
 #[test]
 fn overlapping_routes_count_a_rule_once_and_can_pass_the_mechanical_checks() {
     let repo = Repository::current();
-    let source = fs::read_to_string(repo.0.join(CORE)).unwrap();
-    for prefix in ["- Before accepting or activating", "- Before using a test"] {
-        let line = source
-            .lines()
-            .find(|line| line.starts_with(prefix))
-            .unwrap();
-        let (event, _) = line.split_once(": read ").unwrap();
-        repo.replace(line, &format!("{event}: read `PUB-1`."));
-    }
+    repo.compact_test_routes();
     // This intentionally under-routed copy exercises mechanics, not semantic
     // adequacy or a proposed amendment. Other real triggers still name all IDs.
     let output = repo.check(CURRENT);
@@ -219,5 +242,39 @@ fn missing_event_and_unknown_nonreference_trigger_fail_closed() {
         String::from_utf8(output.stderr)
             .unwrap()
             .contains("unknown reading reference MISSING-1")
+    );
+}
+
+#[test]
+fn namespace_expansion_does_not_satisfy_direct_rule_reachability() {
+    let repo = Repository::current();
+    let output = repo.check(CURRENT);
+    let errors = String::from_utf8(output.stderr).unwrap();
+    assert!(
+        errors.contains("FAIL: no reading trigger directly names: ADOPT-1"),
+        "{errors}"
+    );
+}
+
+#[test]
+fn malformed_rule_heading_and_unclosed_reference_fail_closed() {
+    let repo = Repository::current();
+    repo.replace("### WORK-1 —", "### WORK-1 -");
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(
+        String::from_utf8(output.stderr)
+            .unwrap()
+            .contains("malformed rule heading")
+    );
+
+    let repo = Repository::current();
+    repo.replace(": read `ADOPT`.", ": read `ADOPT");
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(
+        String::from_utf8(output.stderr)
+            .unwrap()
+            .contains("unclosed backtick")
     );
 }

@@ -14,10 +14,15 @@ const EVENTS: [(&str, &str); 3] = [
 struct Constitution {
     rules: BTreeMap<String, usize>,
     events: BTreeMap<&'static str, BTreeSet<String>>,
-    named: BTreeSet<String>,
+    directly_named: BTreeSet<String>,
     definitions: usize,
     bootstrap: String,
     whole: usize,
+}
+
+struct Reading {
+    expanded: BTreeSet<String>,
+    direct: BTreeSet<String>,
 }
 
 impl Constitution {
@@ -38,25 +43,31 @@ impl Constitution {
             {
                 return Err("multiple definitions sections".into());
             }
-            if let Some(title) = line.strip_prefix("### ")
-                && let Some((id, _)) = title.split_once(" — ")
-                && rule_id(id)
-                && rules.insert(id.to_owned(), end - start).is_some()
-            {
-                return Err(format!("duplicate rule {title}"));
+            let first = line
+                .trim_start_matches('#')
+                .split_whitespace()
+                .next()
+                .unwrap_or("");
+            if rule_id(first) {
+                if !line.starts_with(&format!("### {first} — ")) {
+                    return Err(format!("malformed rule heading: {line}"));
+                }
+                if rules.insert(first.to_owned(), end - start).is_some() {
+                    return Err(format!("duplicate rule {first}"));
+                }
             }
         }
         if rules.is_empty() {
             return Err("no rule headings found".into());
         }
         let bootstrap = bootstrap(text)?;
-        let mut named = BTreeSet::new();
+        let mut directly_named = BTreeSet::new();
         for line in bootstrap
             .lines()
             .filter(|line| line.starts_with("- Before "))
         {
             if !line.ends_with(": read the complete constitution.") {
-                named.extend(references(line, &rules)?);
+                directly_named.extend(references(line, &rules)?.direct);
             }
         }
         let mut events = BTreeMap::new();
@@ -74,12 +85,12 @@ impl Constitution {
                     lines.len()
                 ));
             }
-            events.insert(event, references(lines[0], &rules)?);
+            events.insert(event, references(lines[0], &rules)?.expanded);
         }
         Ok(Self {
             rules,
             events,
-            named,
+            directly_named,
             definitions: definitions.ok_or("missing Normative definitions section")?,
             bootstrap,
             whole: text.len(),
@@ -125,14 +136,19 @@ fn bootstrap(text: &str) -> Result<String, String> {
     }
 }
 
-fn references(line: &str, rules: &BTreeMap<String, usize>) -> Result<BTreeSet<String>, String> {
+fn references(line: &str, rules: &BTreeMap<String, usize>) -> Result<Reading, String> {
     let (_, reading) = line
         .split_once(": read ")
         .ok_or_else(|| format!("missing ': read ' in trigger: {line}"))?;
+    if reading.bytes().filter(|byte| *byte == b'`').count() % 2 != 0 {
+        return Err(format!("unclosed backtick in reading trigger: {line}"));
+    }
     let mut ids = BTreeSet::new();
+    let mut direct = BTreeSet::new();
     for reference in reading.split('`').skip(1).step_by(2) {
         if rules.contains_key(reference) {
             ids.insert(reference.to_owned());
+            direct.insert(reference.to_owned());
         } else {
             let prefix = format!("{reference}-");
             let matches: Vec<_> = rules
@@ -149,7 +165,10 @@ fn references(line: &str, rules: &BTreeMap<String, usize>) -> Result<BTreeSet<St
     if ids.is_empty() {
         return Err(format!("no rule references in trigger: {line}"));
     }
-    Ok(ids)
+    Ok(Reading {
+        expanded: ids,
+        direct,
+    })
 }
 
 fn previous(tag: &str) -> Result<String, String> {
@@ -252,12 +271,17 @@ fn run() -> Result<ExitCode, String> {
         );
         failed = true;
     }
-    for id in current
+    let unnamed: Vec<_> = current
         .rules
         .keys()
-        .filter(|id| !current.named.contains(*id))
-    {
-        eprintln!("FAIL: no reading trigger names {id}");
+        .filter(|id| !current.directly_named.contains(*id))
+        .map(String::as_str)
+        .collect();
+    if !unnamed.is_empty() {
+        eprintln!(
+            "FAIL: no reading trigger directly names: {}",
+            unnamed.join(", ")
+        );
         failed = true;
     }
     if current.bootstrap != instruction_bootstrap {

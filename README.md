@@ -68,11 +68,14 @@ bullets use `- Before ...: read ...` and backtick-delimited rule identifiers;
 historical namespace references expand to their rules. The three reference
 events retain the existing prefixes `- Before accepting or activating`,
 `- Before using a test`, and `- Before merge,`. Missing or duplicate reference
-events, unknown references, and duplicate rule identifiers are errors. A
-whole-constitution trigger does not substitute for naming individual rules.
+events, unknown or unclosed references, malformed rule headings, and duplicate
+rule identifiers are errors. Namespace expansion is for measurement only: the
+current working tree fails unless every core rule is named directly by a reading
+trigger. A whole-constitution trigger does not substitute for those direct names.
 
 The unchanged 2026-09-30.1 text deliberately fails the new 32,000-byte reading
-budget. Its measured total is **94,528 bytes**, including 9,617 definition bytes.
+budget and direct-name requirement. Its measured total is **94,528 bytes**,
+including 9,617 definition bytes.
 The interview quoted **94,583**: its standalone AGENT-5 count includes the next
 55-byte section heading, while its namespace totals exclude section headings.
 The test pins both the literal heading-boundary total and the quoted historical
@@ -92,8 +95,9 @@ cargo test --locked --offline
 
 Tests invoke the public command against the real tagged history and small edits
 to temporary local clones. They check counting, identifier changes, the four
-current failure conditions, and fail-closed input handling. One deliberately
-under-routed copy checks deduplication and the successful exit path; it is not a
-candidate constitution or evidence of safeguard preservation. Tests leave no
+current failure conditions, and fail-closed input handling. A compact artificial
+routing block, retaining every real rule and definition byte, checks direct-name
+coverage, deduplication, and the successful exit path; it is not a candidate
+constitution or evidence of safeguard preservation. Tests leave no
 fixtures or generated output in the repository. A green suite verifies the
 checker, while running the checker on the old constitution still exits 1.
