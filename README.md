@@ -120,13 +120,22 @@ That counting correction leaves the 32,000-byte ceiling unchanged.
 
 ## Checking the checker
 
-Run these in order after edits are finished:
+From a clean, committed candidate, run the local verification command:
 
 ```console
-cargo fmt --check
-cargo clippy --locked --offline --all-targets -- -D warnings
-cargo test --locked --offline
+cargo run --locked --offline --bin repo -- verify 2026-09-30.1
 ```
+
+It stops at the first failed formatting, Clippy, test, reading-budget or whitespace
+check. Each attempt retains output and exit statuses under `target/repo-checks/`,
+with its exact head, tree and resolved comparison commit. A changed checkout
+invalidates the run. These local logs are not acceptance; quote the result and
+reading figures in the PR. For an uncommitted edit, the individual Cargo checks
+remain available, but do not constitute publication evidence.
+
+Use the [guarded publication command](docs/agents/publication.md) to merge an
+authorized PR. It runs verification itself and checks the candidate again before
+merging. No hosted CI is added.
 
 Tests invoke the public command against the real tagged history, the complete
 candidate, and minimally broken copies in temporary local clones. They check

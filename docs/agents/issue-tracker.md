@@ -23,6 +23,11 @@ For multiline bodies and comments, write the exact text to a temporary file and 
 
 A pull request lists exactly what it publishes. A pull request that changes the constitution replaces the file whole, updates the bootstrap in `CLAUDE.md` to match, and merges only after Jon accepts its exact head commit in a comment. The agent then squash-merges it, so each revision is one commit on `main`, and tags that commit with the revision label. No hosted CI runs here, by Jon's choice for private repositories.
 
+For an authorized merge, use the [guarded publication command](publication.md),
+which verifies the exact candidate and stops on failed checks or changed inputs.
+The operator checks human authority and review findings before invoking it; the
+tool cannot infer semantic acceptance from a comment or a passing test.
+
 **PRs as a request surface: no.**
 
 ## Skill instructions
