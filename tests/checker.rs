@@ -149,7 +149,7 @@ fn complete_candidate_counts_all_modules_but_keeps_reference_core_only() {
     );
     let stdout = String::from_utf8(output.stdout).unwrap();
     assert!(
-        stdout.contains("reference: 31989 bytes (~7998 tokens), previous 94528, delta -62539"),
+        stdout.contains("reference: 31997 bytes (~8000 tokens), previous 94528, delta -62531"),
         "{stdout}"
     );
     assert!(stdout.contains("added rules: EVAL-1, EVAL-2, FID-1, FID-2, FID-3, FID-4, LONG-1, SEARCH-1, SEARCH-2, SEARCH-3, SEARCH-4, SEARCH-5, SIM-1, SIM-2, SIM-3, SIM-4\n"), "{stdout}");
@@ -178,6 +178,38 @@ fn the_master_bootstrap_adopts_its_complete_module_supply() {
     assert!(
         errors.contains("master bootstrap adopted modules differ from core module supply"),
         "{errors}"
+    );
+}
+
+#[test]
+fn an_empty_supply_cannot_leave_modules_adopted() {
+    let repo = Repository::candidate();
+    let source = fs::read_to_string(repo.0.join(CORE)).unwrap();
+    for row in source
+        .lines()
+        .filter(|line| line.starts_with("| `") && line.contains(".md` |"))
+    {
+        let filename = row.split('`').nth(1).unwrap();
+        fs::remove_file(repo.0.join("docs/principles").join(filename)).unwrap();
+        repo.replace(&format!("{row}\n"), "");
+    }
+    let output = repo.check(CURRENT);
+    assert_eq!(output.status.code(), Some(2));
+    let errors = String::from_utf8(output.stderr).unwrap();
+    assert!(
+        errors.contains("master bootstrap adopted modules differ from core module supply"),
+        "{errors}"
+    );
+    let adoption = source
+        .lines()
+        .find(|line| line.starts_with("Adopted modules: "))
+        .unwrap();
+    repo.replace(adoption, "Adopted modules: none.");
+    let output = repo.check(CURRENT);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
     );
 }
 

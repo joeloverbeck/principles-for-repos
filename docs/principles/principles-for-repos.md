@@ -84,7 +84,7 @@ If required text cannot be located or read, substantive work is unauthorized. Pr
 
 **Implementation judgment:** execution entailed/strongly constrained by authority/evidence, without selecting/materially changing reserved human consequences.
 
-**Reserved human decision:** selecting/changing intent, outcome, nonentailed product/user semantics, accepted source interpretation, authority, persistence, appetite, risk/waiver, capability/repository boundaries, irreversible/external effects, publication, oracle, terminal disposition or canonical state; not complexity, unfamiliarity, ambiguity or explanation difficulty alone.
+**Reserved human decision:** selecting/changing intent, outcome, materially different product/user semantics neither entailed nor strongly constrained by accepted authority, accepted source interpretation, authority, persistence, appetite, risk/waiver, capability/repository boundaries, irreversible/external effects, publication, oracle, terminal disposition or canonical state; not complexity, unfamiliarity, ambiguity or explanation difficulty alone.
 
 **Independent pipeline:** invocable real-input-to-output path through authority/effects with its own acceptance/failure and release/park/remove/abandon decision; not just a step.
 
@@ -123,21 +123,21 @@ Files below are complete modules beside this core, governed by the same revision
 | File | Namespace | Trigger |
 |---|---|---|
 | `fidelity.md` | `FID` | Promising reproduction, conformance or compatibility with behavior governed by external rules, standards, protocols, published formats/interfaces or legacy systems. |
-| `agency-simulation.md` | `SIM` | Runtime LLM action authority; autonomous, agentic, adaptive or simulation claims relying on consequence/feedback loops or multiple causal scales; or any claimed causal tendency, emergent pattern, counterfactual effect or robustness across seeds/configurations/perturbations, whether or not labelled simulation. |
-| `search-adaptation.md` | `SEARCH` | Claims about memory/retrieval/ranking fitness, cumulative search, learned operators or efficient exploration by search; improvement attributed to feedback, training, optimization or repeated selection; causal credit to a generator/upstream stage after material downstream transformation; or acceptance beyond an exposed guiding objective. |
+| `agency-simulation.md` | `SIM` | Runtime LLM narration, state changes, proposals or action selection; autonomous, agentic, adaptive or simulation claims relying on consequence/feedback loops or multiple causal scales; or any claimed causal tendency, emergent pattern, counterfactual effect or robustness across seeds/configurations/perturbations, whether or not labelled simulation. Ordinary coding-agent implementation alone does not trigger this module. |
+| `search-adaptation.md` | `SEARCH` | Memory, search, retrieval or ranking materially bearing a slice; claims about cumulative search, learned operators or efficient exploration by search; improvement attributed to feedback, training, optimization or repeated selection; causal credit to a generator/upstream stage after material downstream transformation; or acceptance beyond an exposed guiding objective. |
 | `evaluators-scores.md` | `EVAL` | Artificial evaluators materially support a claim whose interpretation depends on their competence/coverage, or a decision-bearing score aggregates materially different properties. |
 | `integration.md` | `INT` | Cross-repository import/export, domain or pipeline handoff, feedback, scoped identifiers, private-data mounting, legacy migration or human-authorized coordinated execution. |
 | `longitudinal.md` | `LONG` | A mechanism materially depends on later evidence, participation or action, and participant disappearance can strand accumulated state. |
 
 ## Semantic authority and acceptance
 
-### AUTH-1 — Human authority and bounded runtime
+### AUTH-1 — Human authority
 
 **Trigger:** Interpreted, generated or selected content entering persistent/canonical state or external action.
 
-**Rule:** Apply the bootstrap authority chain. LLM outputs/changes stay proposals until human acceptance of the exact surface. A mechanism selected as the outcome still needs inspectable benefit for a named real use, or a bounded experiment with consumer effect, stop and removal conditions.
+**Rule:** Apply the bootstrap authority chain. LLM outputs/changes remain proposals until humans accept exact surface. A mechanism or prerequisite selected as outcome needs inspectable benefit for named real use, or a bounded experiment with consumer effect, stop and removal conditions.
 
-Runtime LLM behavior MAY avoid per-output approval only under an accepted policy covering permissions, available state, persistence, side effects, refusal, failure, publication and intervention. Emission/display/action does not confer canonical authority.
+Runtime LLM behavior MAY avoid per-output approval only under accepted policy covering permissions, available state, persistence, side effects, refusal, failure, publication and intervention. Emission/display/action grants no canonical authority.
 
 ### AUTH-2 — Granular, non-transitive acceptance
 
@@ -151,17 +151,17 @@ Bounded activation delegates necessary implementation judgment, reviewable throu
 
 Agents, reviewers and artifacts MUST NOT reserve choices by labels, alternatives or approval requests. Only an accepted human instruction naming concrete human consequence, risk or authority reason can do so; buried agent-authored detail cannot. Delegation creates proposals (`AUTH-1`, `AGENT-5`).
 
-### AUTH-3 — Results expose authority
+### AUTH-3 — Exposed authority
 
 **Trigger:** Results govern acceptance, rejection, promotion, scoring, publication, canonical mutation or consequential action.
 
-**Rule:** Causality/state transitions MUST be inspectable and testable at their authority boundary. Separate reasoning, authoritative state and workflow control. Expose owner, input revisions, oracle, authority, evidence, uncertainty, validity limits, failure and recheck conditions.
+**Rule:** Causality/state transitions MUST be inspectable/testable at their authority boundary. Separate reasoning, authoritative state and workflow control. Expose owner, input revisions, oracle, authority, evidence, uncertainty, validity limits, failure and recheck conditions.
 
-A **mechanical validator** checks formal properties; a **semantic reviewer** proposes interpretations; an **acceptance authority** decides canonical state. “Validator” MUST NOT conceal roles. Envelope validity proves no contents. Verify cited source existence, identity/revision and production/deterministic derivation of attributed values; otherwise label a manual assertion, not verified provenance.
+A **mechanical validator** checks formal properties; a **semantic reviewer** proposes interpretations; an **acceptance authority** decides canonical state. “Validator” MUST NOT conceal roles; envelope validity proves no contents. Verify cited sources' existence, identity/revision and production/deterministic derivation of attributed values; otherwise label manual assertions, not verified provenance.
 
-Decision surfaces MUST bind the exact revision and explain changed behavior/claims/risks/authority, recommendation, material alternatives, evidence/uncertainty, reversibility and blocked work. Separate results, expectations and unresolved conditions. Concise explanations with evidence/examples/demonstrations suffice; raw records alone do not. Humans need not decode technical files.
+Decision surfaces MUST be intelligible without reconstructing the agent's technical context; bind exact revision; explain changed behavior/claims/risks/authority, recommendation, material alternatives, evidence/uncertainty, reversibility and blocked work; and separate demonstrated results, reasoned expectations and unresolved conditions. Concise evidence-linked explanations/examples/demonstrations suffice; raw records alone do not. Humans need not decode technical files.
 
-Agents own competent investigation/verification; acceptance supplies no missing evidence or unexamined facts. Deficits persist until resolved or the human changes the promise. Titles/qualifications MUST NOT claim satisfaction while excluding the defining requirement. Recommend the changed promise plainly; apply `ADOPT-2` to relaxed safeguards and `AGENT-5` to requests.
+Agents own competent investigation/verification; acceptance supplies no missing evidence or unexamined facts. Deficits persist until resolved or humans change the promise. Titles/qualifications MUST NOT claim satisfaction excluding defining requirements. Recommend changed promises plainly; `ADOPT-2` governs relaxed safeguards, `AGENT-5` requests.
 
 ## Purpose, activation, and demand
 
@@ -601,22 +601,22 @@ Heuristic reconstruction, hidden scope expansion, or quietly treating the new ca
 
 Classify the finding as an implementation defect, specified missing case, invalid or obsolete test, specification ambiguity, authority or ownership defect, infrastructure failure, novel requirement, or non-convergence signal. Only implementation defects and specified missing cases enter automatic repair. Uncertainty about classification requires proportionate investigation and does not itself authorize repair or human escalation. If the residual choice is implementation judgment, the agent chooses the best-supported reversible classification and proceeds; if it is a reserved human decision, `AGENT-5` governs the request. Reviewer-generated examples are observations, not requirements until their interpretation and scope are accepted.
 
-### OPS-4 — Non-convergence and resource stops
+### OPS-4 — Execution stops
 
 **Trigger:** Nontrivial implementation or review.
 
 **Rule:** Unless a stricter or explicitly accepted larger limit applies, stop at the earliest of:
 
-- two active hours without an inspectable acceptance-bearing increment;
+- two active hours without inspectable acceptance-bearing increment;
 - three failed implementation/review repair cycles at one acceptance boundary;
-- three review passes retaining prior cases but adding members of an open semantic/paraphrase family;
+- three consecutive review passes retaining cases but adding members of an open semantic/paraphrase family;
 - an unapproved capability class or independent pipeline;
 - approximate doubling of expected production, test, evidence or semantic surface;
 - exhaustion of token, compute, financial or human-burden limits;
 - a context/session boundary requiring material reasoning reconstruction; or
 - unattended continuation lacking `AGENT-4` state.
 
-Open issues, AFK, sunk cost, passing legacy tests or persuasive reports do not override stops. Extension needs fresh human priority, scope and appetite; `WORK-3`/`WORK-4` counts do not reset.
+Open issues, AFK, sunk cost, passing legacy tests or reports override no stop. Extension needs fresh human priority, scope and appetite; `WORK-3`/`WORK-4` counts persist.
 
 ### OPS-5 — Exploration stabilizes the claim; exact review verifies a finite candidate
 
@@ -642,13 +642,13 @@ Ordinary use MUST NOT rely on remembered siblings, hidden gitlinks/mounts/servic
 
 ## Publication
 
-### PUB-1 — Exact accepted publication scope
+### PUB-1 — Publication
 
 **Trigger:** Merge, release, deployment, package/data publication or another authoritative-path change.
 
-**Rule:** Failed, rejected, parked or unaccepted production MUST NOT become newly reachable on authoritative paths, even solo/private ones. Failure reports, fixtures and adversarial corpora MAY publish separately, clearly quarantined. Independent prerequisite/evidence work SHOULD exclude failed candidates.
+**Rule:** Terminally failed, rejected, parked or unaccepted production MUST NOT become newly reachable on authoritative paths, even solo/private. Quarantined failure reports, fixtures and adversarial corpora MAY publish separately. Independent prerequisite/evidence work SHOULD exclude failed candidates.
 
-Before publication, enumerate exact commits and decision-bearing files and reconcile each acceptance state. Names, status, tests, mergeability and intent do not suffice. Archiving exact failed production needs a scoped waiver. Issue approval permits work, not every resulting byte; proposal labels/custody records do not evade this. `PURP-5` provisional consumers remain isolated until exact source, behavior and publication are accepted.
+Before publication, list exact commits/decision-bearing files and reconcile each acceptance. Names/status/tests/mergeability/intent do not suffice. Archiving exact failed production requires scoped waiver. Issue approval permits work, not all resulting bytes; proposal labels/custody records do not evade this. `PURP-5` provisional consumers stay isolated pending exact source/behavior/publication acceptance.
 
 ## Foundations and governance
 

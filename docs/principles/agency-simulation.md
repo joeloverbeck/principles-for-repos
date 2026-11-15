@@ -26,7 +26,7 @@ Artificial evaluators bearing the claim also trigger `EVAL-2`. Improvement attri
 
 ### SIM-4 — Runtime LLM authority has an explicit state and action boundary
 
-**Trigger:** An LLM participates in runtime narration, state changes or action selection.
+**Trigger:** An LLM participates in runtime narration, state changes, proposals or action selection.
 
 **Rule:** When an LLM participates, the accepted boundary MUST distinguish facts it may narrate freely, state changes it may authoritatively produce under the accepted runtime policy, changes it may only propose, and consequence classes governed by deterministic or human authority. The LLM MUST NOT cross that boundary merely by narrating a convenient success, failure, discovery, injury, movement, or other governed outcome. Conversely, deterministic state MUST NOT expand to control narrative detail that no current accepted consequence or consumer requires.
 

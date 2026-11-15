@@ -264,24 +264,26 @@ fn check_master_adoption(
     bootstrap: &str,
     modules: &BTreeMap<String, String>,
 ) -> Result<(), String> {
-    if modules.is_empty() {
-        return Ok(());
-    }
     let lines: Vec<_> = bootstrap
         .lines()
         .filter_map(|line| line.strip_prefix("Adopted modules: "))
         .collect();
+    if modules.is_empty() && lines.is_empty() {
+        return Ok(());
+    }
     let [line] = lines[..] else {
         return Err("expected one Adopted modules: line in master bootstrap".into());
     };
     let mut adopted = BTreeSet::new();
-    for item in line.strip_suffix('.').unwrap_or(line).split(", ") {
-        let filename = item
-            .strip_prefix('`')
-            .and_then(|s| s.strip_suffix('`'))
-            .ok_or("malformed Adopted modules: line")?;
-        if !adopted.insert(filename.to_owned()) {
-            return Err(format!("duplicate adopted module {filename}"));
+    if line != "none." {
+        for item in line.strip_suffix('.').unwrap_or(line).split(", ") {
+            let filename = item
+                .strip_prefix('`')
+                .and_then(|s| s.strip_suffix('`'))
+                .ok_or("malformed Adopted modules: line")?;
+            if !adopted.insert(filename.to_owned()) {
+                return Err(format!("duplicate adopted module {filename}"));
+            }
         }
     }
     if adopted != modules.keys().cloned().collect() {
