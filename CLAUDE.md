@@ -51,3 +51,13 @@ If applicable text cannot be located or read, substantive work is not authorized
 - `docs/principles/principles-for-repos.md` is the master. It is the text this repository adopts and the text every adopting repository copies byte for byte. Each accepted revision is a commit tagged with its revision label.
 - GitHub Issues and pull requests in `joeloverbeck/principles-for-repos` own active work. A proposed revision is a pull request that replaces the file whole; its issue carries what `ADOPT-4` requires.
 - This repository never edits another. Each adopting repository takes a revision in its own pull request, under its own `ADOPT-3` reconciliation.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues and PRs in `joeloverbeck/principles-for-repos`, via `gh`. Before ticket, specification or pull-request work, read `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical triage labels. Before triage or readiness changes, read `docs/agents/triage-labels.md`.
