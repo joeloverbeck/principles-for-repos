@@ -55,7 +55,7 @@ or judge whether a safeguard survived. This is the master repository's checker,
 where every supplied module is adopted; it is not an adopter validator requiring
 files for modules that an adopter has not adopted.
 
-From a full clone, with Git and Rust installed (verified with Rust 1.97.1), run in
+From a full clone, with Git and Rust installed (verified with Rust 1.100.0), run in
 the repository root:
 
 ```console
