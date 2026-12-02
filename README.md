@@ -18,13 +18,31 @@ This repository is the master copy. Jon ([@joeloverbeck](https://github.com/joel
 | `CLAUDE.md` | This repository's own agent instructions, including the bootstrap; `AGENTS.md` is a symlink to it |
 | `docs/agents/` | How agents here use the issue tracker, the triage labels and the publication command |
 | `.claude/skills/` | Third-party agent skills, not part of the constitution: Matt Pocock's engineering and productivity skills, copied from [`mattpocock/skills`](https://github.com/mattpocock/skills) at `fe3b143`, under its MIT license (`LICENSE-mattpocock-skills`). `.agents/skills/` links to each |
-| `src/`, `tests/` | The reading checker and the guarded publication command, in Rust |
+| `src/`, `tests/` | The reading checker, the `rule` reader and the guarded publication command, in Rust |
 
 ## Reading the constitution
 
 Start with the core's "Purpose and requirements language". Each rule has an identifier, a `### NAMESPACE-NUMBER — Title` heading, a **Trigger** and a **Rule**. A rule is dormant until its trigger fires. A module has the same force as the core and applies when the core's Modules table says its trigger has fired. The `**Constitution revision:**` line at the top names the revision.
 
 Each accepted revision is a commit on `main` tagged with its label, `YYYY-MM-DD.N`, so `git diff 2026-11-23.1 2026-11-28.1` shows what a revision changed. The history before this repository was founded came from Jon's Desktop: one commit per saved revision, in the order written, dated when each was saved. Tags start at `2026-08-22.1`.
+
+## Reading a rule by ID
+
+`rule <ID>...` prints the calling repository's `**Constitution revision:**` line, then each named rule exactly as its file holds it: from its `### ID — Title` heading to the next heading of any level, without trailing blank lines. That is the text a reading or a brief quotes.
+
+```console
+$ rule WORK-1 INT-1
+```
+
+It reads the `docs/principles/` of the working directory, or of the nearest parent directory that holds `docs/principles/principles-for-repos.md`. It never reads this repository's copy, so each repository gets the rules of the revision it adopted. It searches the core and every other Markdown file there, which in an adopting repository are its adopted modules. Exit status is 0 when every ID is found. It is 1 when some ID is in no file: the found rules still print, and standard error names each missing ID. It is 2 for no IDs, no core, a core with no revision line, a malformed rule heading, an ID held twice, or an unreadable file; in those cases nothing prints.
+
+Install it once per machine, from a tagged revision that includes it (Rust 1.100.0 or later):
+
+```console
+cargo install --locked --git https://github.com/joeloverbeck/principles-for-repos --tag <revision> --bin rule
+```
+
+The tag pins the reader's version, not the constitution it reads. The first tag that includes it is the first revision accepted after [#16](https://github.com/joeloverbeck/principles-for-repos/issues/16); until then, install with `--branch main` in place of `--tag <revision>`. In this repository, `cargo run --locked --offline --bin rule -- <ID>...` runs it without installing.
 
 ## Adopting a revision
 
@@ -36,6 +54,8 @@ Each accepted revision is a commit on `main` tagged with its label, `YYYY-MM-DD.
 4. Reconcile changes to active authority in the adopting repository's own pull request, including its citations of moved identifiers using the amendment mapping in the revision's issue or pull request. Jon accepts that adoption separately.
 
 The complete adopted text is the exact core plus every complete module named in the bootstrap. The module-trigger table remains intact even for unadopted modules. If a new trigger fires, adopt the applicable complete module through the repository's reconciliation before substantive dependent work. A single revision binds all files; local trimming, mixed revisions and partial module adoption do not qualify. The previous adoption stays in force until reconciliation is accepted.
+
+To read the adopted rules by ID, the repository's instructions can name the [`rule` reader](#reading-a-rule-by-id) installed from this repository, rather than keep a reader of their own.
 
 ## Work
 

@@ -2,6 +2,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::process::{Command, ExitCode};
 
+use constitution::headings;
+
 const CORE: &str = "docs/principles/principles-for-repos.md";
 const BUDGET: usize = 32_000;
 const BOOTSTRAP_CEILING: usize = 5_062;
@@ -28,7 +30,6 @@ struct Reading {
 impl Constitution {
     fn parse(text: &str, require_events: bool) -> Result<Self, String> {
         let headings = headings(text);
-        let mut rules = BTreeMap::new();
         let mut definitions = None;
         for (index, (start, line)) in headings.iter().enumerate() {
             let end = headings.get(index + 1).map_or(text.len(), |h| h.0);
@@ -36,18 +37,11 @@ impl Constitution {
             {
                 return Err("multiple definitions sections".into());
             }
-            let first = line
-                .trim_start_matches('#')
-                .split_whitespace()
-                .next()
-                .unwrap_or("");
-            if rule_id(first) {
-                if !line.starts_with(&format!("### {first} — ")) {
-                    return Err(format!("malformed rule heading: {line}"));
-                }
-                if rules.insert(first.to_owned(), end - start).is_some() {
-                    return Err(format!("duplicate rule {first}"));
-                }
+        }
+        let mut rules = BTreeMap::new();
+        for (id, span) in constitution::rules(text)? {
+            if rules.insert(id.to_owned(), span.len()).is_some() {
+                return Err(format!("duplicate rule {id}"));
             }
         }
         if rules.is_empty() {
@@ -100,54 +94,20 @@ impl Constitution {
     }
 }
 
-fn headings(text: &str) -> Vec<(usize, &str)> {
-    let mut headings = Vec::new();
-    let mut offset = 0;
-    for line in text.split_inclusive('\n') {
-        if line.starts_with('#') {
-            headings.push((offset, line.trim_end()));
-        }
-        offset += line.len();
-    }
-    headings
-}
-
 fn include_module(text: &str, namespace: &str, rules: &mut BTreeSet<String>) -> Result<(), String> {
-    let mut found = false;
-    for (_, line) in headings(text) {
-        let id = line
-            .trim_start_matches('#')
-            .split_whitespace()
-            .next()
-            .unwrap_or("");
-        if !rule_id(id) {
-            continue;
-        }
-        if !line.starts_with(&format!("### {id} — ")) {
-            return Err(format!("malformed rule heading: {line}"));
-        }
+    let found = constitution::rules(text)?;
+    if found.is_empty() {
+        return Err(format!("module namespace {namespace} has no rules"));
+    }
+    for (id, _) in found {
         if !id.starts_with(&format!("{namespace}-")) {
             return Err(format!("module namespace {namespace} contains rule {id}"));
         }
         if !rules.insert(id.to_owned()) {
             return Err(format!("duplicate rule {id}"));
         }
-        found = true;
-    }
-    if !found {
-        return Err(format!("module namespace {namespace} has no rules"));
     }
     Ok(())
-}
-
-fn rule_id(id: &str) -> bool {
-    let Some((namespace, number)) = id.split_once('-') else {
-        return false;
-    };
-    !namespace.is_empty()
-        && namespace.bytes().all(|b| b.is_ascii_uppercase())
-        && !number.is_empty()
-        && number.bytes().all(|b| b.is_ascii_digit())
 }
 
 fn bootstrap(text: &str) -> Result<String, String> {
