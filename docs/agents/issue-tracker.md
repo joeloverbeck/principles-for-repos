@@ -21,7 +21,7 @@ For multiline bodies and comments, write the exact text to a temporary file and 
 
 ## Publication
 
-A pull request lists exactly what it publishes. A pull request that changes the constitution replaces the file whole, updates the bootstrap in `CLAUDE.md` to match, and merges only after Jon accepts its exact head commit in a comment. The agent then squash-merges it, so each revision is one commit on `main`, and tags that commit with the revision label. No hosted CI runs here, by Jon's choice; the guarded publication command is the check.
+A pull request lists exactly what it publishes. A pull request that changes the constitution replaces the file whole, updates the bootstrap in `CLAUDE.md` to match, and merges only after Jon accepts its exact head commit in a comment. The agent then squash-merges it, so each revision is one commit on `main`, and tags that commit with the revision label. No hosted CI runs here, by Jon's choice; the guarded publication command is the check. A revision pull request also updates any instruction that waits for "the next tag", such as the `rule` install line in the README.
 
 For an authorized merge, use the [guarded publication command](publication.md),
 which verifies the exact candidate and stops on failed checks or changed inputs.
@@ -29,6 +29,10 @@ The operator checks human authority and review findings before invoking it; the
 tool cannot infer semantic acceptance from a comment or a passing test.
 
 **PRs as a request surface: no.**
+
+## Proposing work to an adopting repository
+
+At Jon's request, file it in that repository's tracker by its own `docs/agents/issue-tracker.md` (Arkham publishes through `scripts/tools publish issue`). Label it `needs-triage`; it authorizes no work there. In a public repository, describe only that repository and link this one's public issue. Then link each filed issue from this repository's issue.
 
 ## Skill instructions
 
