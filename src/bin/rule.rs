@@ -1,8 +1,9 @@
-//! `rule <ID>...`: the calling repository's constitution revision line, then
-//! the text of each named rule exactly as its file holds it, so that a reading
-//! or a brief can quote it. It reads the core and every module file in the
-//! caller's `docs/principles/`, never this repository's copy, and fails
-//! naming each ID that no file holds.
+//! `rule <ID>...`: the calling repository's constitution revision line, a
+//! `**Rules:**` header naming the requested IDs, the text of each named rule
+//! exactly as its file holds it so that a reading or a brief can quote it, and
+//! an `**End of rules:**` trailer naming the printed IDs. It reads the core and
+//! every module file in the caller's `docs/principles/`, never this
+//! repository's copy, and fails naming each ID that no file holds.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -90,7 +91,8 @@ fn run() -> Result<ExitCode, String> {
             }
         }
     }
-    let mut text = format!("{revision}\n");
+    let mut text = format!("{revision}\n**Rules:** {}\n", ids.join(" "));
+    let mut printed = Vec::new();
     let mut missing = Vec::new();
     for id in &ids {
         match rules.get(id.as_str()) {
@@ -98,10 +100,18 @@ fn run() -> Result<ExitCode, String> {
                 text.push('\n');
                 text.push_str(rule);
                 text.push('\n');
+                printed.push(id.as_str());
             }
             None => missing.push(id),
         }
     }
+    text.push_str("\n**End of rules:** ");
+    if printed.is_empty() {
+        text.push_str("(none)");
+    } else {
+        text.push_str(&printed.join(" "));
+    }
+    text.push('\n');
     print!("{text}");
     for id in &missing {
         eprintln!("rule: no rule {id} in {PRINCIPLES}");

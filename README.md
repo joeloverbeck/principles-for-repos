@@ -28,13 +28,13 @@ Each accepted revision is a commit on `main` tagged with its label, `YYYY-MM-DD.
 
 ## Reading a rule by ID
 
-`rule <ID>...` prints the calling repository's `**Constitution revision:**` line, then each named rule exactly as its file holds it: from its `### ID — Title` heading to the next heading of any level, without trailing blank lines. That is the text a reading or a brief quotes.
+`rule <ID>...` prints the calling repository's `**Constitution revision:**` line, a `**Rules:**` line naming the requested IDs, each named rule exactly as its file holds it — from its `### ID — Title` heading to the next heading of any level, without trailing blank lines — and a final `**End of rules:**` line naming the printed IDs (or `(none)` if none matched). Each rule block stays verbatim for quoting in a reading or a brief, while the outer framing makes truncated reads visible.
 
 ```console
 $ rule WORK-1 INT-1
 ```
 
-It reads the `docs/principles/` of the working directory, or of the nearest parent directory that holds `docs/principles/principles-for-repos.md`, looking no further than the root of the repository it is in. It never reads this repository's copy, so each repository gets the rules of the revision it adopted. It searches the core and every other Markdown file there, which in an adopting repository are its adopted modules. Exit status is 0 when every ID is found. It is 1 when some ID is in no file: the found rules still print, and standard error names each missing ID. It is 2 for no IDs, no core, a core with no revision line, a malformed rule heading, an ID held twice, or an unreadable file; in those cases nothing prints.
+It reads the `docs/principles/` of the working directory, or of the nearest parent directory that holds `docs/principles/principles-for-repos.md`, looking no further than the root of the repository it is in. It never reads this repository's copy, so each repository gets the rules of the revision it adopted. It searches the core and every other Markdown file there, which in an adopting repository are its adopted modules. Exit status is 0 when every ID is found. It is 1 when some ID is in no file: the found rules still print, `**End of rules:**` lists only the printed IDs (or `(none)`), and standard error names each missing ID. It is 2 for no IDs, no core, a core with no revision line, a malformed rule heading, an ID held twice, or an unreadable file; in those cases nothing prints.
 
 Install it once per machine, from a tagged revision that includes it (Rust 1.100.0 or later):
 
