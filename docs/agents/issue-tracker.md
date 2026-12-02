@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Issues and specifications live in the private repository [joeloverbeck/principles-for-repos](https://github.com/joeloverbeck/principles-for-repos/issues). Use the `gh` CLI from this clone, or `--repo joeloverbeck/principles-for-repos` from a session opened in another repository.
+Issues and specifications live in the repository [joeloverbeck/principles-for-repos](https://github.com/joeloverbeck/principles-for-repos/issues). Use the `gh` CLI from this clone, or `--repo joeloverbeck/principles-for-repos` from a session opened in another repository.
 
 GitHub Issues and PRs are the sole active work-control plane. Local documents may support an issue; they do not form a second queue. Publishing a ticket or specification does not activate implementation. Follow the repository constitution and the accepted issue for scope, effort limits, acceptance and publication.
 
@@ -21,7 +21,7 @@ For multiline bodies and comments, write the exact text to a temporary file and 
 
 ## Publication
 
-A pull request lists exactly what it publishes. A pull request that changes the constitution replaces the file whole, updates the bootstrap in `CLAUDE.md` to match, and merges only after Jon accepts its exact head commit in a comment. The agent then squash-merges it, so each revision is one commit on `main`, and tags that commit with the revision label. No hosted CI runs here, by Jon's choice for private repositories.
+A pull request lists exactly what it publishes. A pull request that changes the constitution replaces the file whole, updates the bootstrap in `CLAUDE.md` to match, and merges only after Jon accepts its exact head commit in a comment. The agent then squash-merges it, so each revision is one commit on `main`, and tags that commit with the revision label. No hosted CI runs here, by Jon's choice; the guarded publication command is the check.
 
 For an authorized merge, use the [guarded publication command](publication.md),
 which verifies the exact candidate and stops on failed checks or changed inputs.

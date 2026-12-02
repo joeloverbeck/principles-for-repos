@@ -1,24 +1,29 @@
-# principles-for-repos
+# Principles for Repositories
 
-The master copy of **Principles for Repositories**, the constitution Jon's repositories adopt. Jon decides every revision.
+A written constitution for software repositories where AI coding agents do most of the work and one person holds the authority. It says how work is selected, what counts as evidence, who accepts what, and when to stop. The aim is that work does not gain authority through momentum, elegance, local correctness or sunk cost before repairing or abandoning it becomes hard.
 
-## Purpose
+This repository is the master copy. Jon ([@joeloverbeck](https://github.com/joeloverbeck)) wrote it for his own repositories and decides every revision. A repository adopts it by copying a tagged revision byte for byte into its own `docs/principles/`. It also places the revision's short bootstrap block in its root `CLAUDE.md`; the block tells the agent which rules to read before which decisions. Anyone may read, copy or adapt the constitution under the [license](#license).
 
-Founded on 2026-11-15, by Jon's decisions in a mudsong interview of that day (`PURP-1`):
-
-- **Purpose class:** necessary support. The benefit that justifies it is cheaper constitution reads in every repository that adopts the constitution.
-- **Displaces:** about three sessions of mudsong's work while the first revision here is drafted. `arkham-unfolded` and `netrunner-unfolded` continue beside it.
-- **Expansion:** none planned. Each later amendment comes as its own issue.
-- **Visibility:** private, because its issues cite private repositories. Making it public would first need a license and a scrub of those issues.
+## What's here
 
 | Path | What it is |
 |---|---|
-| `docs/principles/principles-for-repos.md` | The constitutional core and module-trigger table |
-| Other files in `docs/principles/` | Complete specialist modules, bound by the core's revision |
-| `CLAUDE.md` | Agent instructions; `AGENTS.md` is a symlink to it |
-| `docs/agents/` | How agents use the issue tracker and the triage labels |
+| `docs/principles/principles-for-repos.md` | The core: requirements language, the agent bootstrap, definitions, the module-trigger table, and the rules on authority, purpose, work and stopping, evidence, representation, boundaries, agents, operations, publication, foundations and adoption |
+| `docs/principles/fidelity.md` (`FID`) | Reproducing behavior governed by external rules, standards, formats or legacy systems |
+| `docs/principles/agency-simulation.md` (`SIM`) | Runtime LLM behavior, and agentic, adaptive or simulation claims |
+| `docs/principles/search-adaptation.md` (`SEARCH`) | Memory, search, retrieval and ranking, and claims of improvement from feedback or training |
+| `docs/principles/evaluators-scores.md` (`EVAL`) | Artificial evaluators and decision-bearing scores |
+| `docs/principles/integration.md` (`INT`) | Cross-repository handoffs, imports and exports, private-data mounting and migration |
+| `docs/principles/longitudinal.md` (`LONG`) | Mechanisms that depend on later participation and can strand accumulated state |
+| `CLAUDE.md` | This repository's own agent instructions, including the bootstrap; `AGENTS.md` is a symlink to it |
+| `docs/agents/` | How agents here use the issue tracker, the triage labels and the publication command |
+| `src/`, `tests/` | The reading checker and the guarded publication command, in Rust |
 
-The history before this repository existed came from Jon's Desktop: one commit per saved revision, in the order written, dated when each was saved. From `2026-08-22.1` on, each revision is tagged with its label, so `git diff 2026-08-27.2 2026-09-30.1` shows what a revision changed.
+## Reading the constitution
+
+Start with the core's "Purpose and requirements language". Each rule has an identifier, a `### NAMESPACE-NUMBER — Title` heading, a **Trigger** and a **Rule**. A rule is dormant until its trigger fires. A module has the same force as the core and applies when the core's Modules table says its trigger has fired. The `**Constitution revision:**` line at the top names the revision.
+
+Each accepted revision is a commit on `main` tagged with its label, `YYYY-MM-DD.N`, so `git diff 2026-11-23.1 2026-11-28.1` shows what a revision changed. The history before this repository was founded came from Jon's Desktop: one commit per saved revision, in the order written, dated when each was saved. Tags start at `2026-08-22.1`.
 
 ## Adopting a revision
 
@@ -29,22 +34,11 @@ The history before this repository existed came from Jon's Desktop: one commit p
 3. Replace the bootstrap block in root `CLAUDE.md` with the core's block between the `BEGIN` and `END` markers. Change only its `Adopted modules:` line to the adopted filenames, or `none`; all other bytes stay exact. Root `AGENTS.md` stays a symlink to `CLAUDE.md`.
 4. Reconcile changes to active authority in the adopting repository's own pull request, including its citations of moved identifiers using the amendment mapping in the revision's issue or pull request. Jon accepts that adoption separately.
 
-The complete adopted text is the exact core plus every complete module named in
-the bootstrap. The module-trigger table remains intact even for unadopted
-modules. If a new trigger fires, adopt the applicable complete module through the
-repository's reconciliation before substantive dependent work. A single revision
-binds all files; local trimming, mixed revisions and partial module adoption do
-not qualify. The previous adoption stays in force until reconciliation is accepted.
-
-For this first modular revision, mudsong adopts first in its own pull request,
-after Jon accepts the master revision's exact head. Its next real ticket records
-all triggers hit and the actual reading required, including applicable modules.
-That use tests whether the cheaper reference figure helps; other repositories
-wait for their own adoption work.
+The complete adopted text is the exact core plus every complete module named in the bootstrap. The module-trigger table remains intact even for unadopted modules. If a new trigger fires, adopt the applicable complete module through the repository's reconciliation before substantive dependent work. A single revision binds all files; local trimming, mixed revisions and partial module adoption do not qualify. The previous adoption stays in force until reconciliation is accepted.
 
 ## Work
 
-GitHub Issues and pull requests in `joeloverbeck/principles-for-repos` own active work.
+GitHub Issues and pull requests in this repository own active work. A proposed revision replaces the complete core and the affected modules; Jon accepts its exact head before it is merged and tagged. [`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md) has the conventions.
 
 ## Measuring a revision
 
@@ -148,3 +142,18 @@ coverage, deduplication, and the successful exit path; it is not a candidate
 constitution or evidence of safeguard preservation. Tests leave no
 fixtures or generated output in the repository. A green suite verifies the
 checker; independent review traces safeguards, and Jon accepts the exact revision.
+
+## License
+
+Licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or the [MIT License](LICENSE-MIT), at your option. This covers the constitution's text as well as the code.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this repository, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
+
+## Purpose and history
+
+Founded on 2026-11-15, by Jon's decisions in a mudsong interview of that day (`PURP-1`):
+
+- **Purpose class:** necessary support. The benefit that justifies it is cheaper constitution reads in every repository that adopts the constitution.
+- **Displaces:** about three sessions of mudsong's work while the first revision here is drafted. `arkham-unfolded` and `netrunner-unfolded` continue beside it.
+- **Expansion:** none planned. Each later amendment comes as its own issue.
+- **Visibility:** public, by Jon's decision of 2026-12-02 ([#17](https://github.com/joeloverbeck/principles-for-repos/issues/17)). It was private until then because its issues cite private repositories. Jon accepted that the names of those repositories stay visible in the issues, pull requests and history from that period; their contents remain private.
