@@ -68,8 +68,10 @@ fn a_rule_runs_from_its_heading_to_the_next_heading_without_trailing_blank_lines
     assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
     assert_eq!(
         stdout(&output),
-        "**Constitution revision:** 2026-11-15.1\n\n\
-         ### WORK-1 — Governed work selection\n\n**Rule:** Name the outcome.\n"
+        "**Constitution revision:** 2026-11-15.1\n\
+         **Rules:** WORK-1\n\n\
+         ### WORK-1 — Governed work selection\n\n**Rule:** Name the outcome.\n\n\
+         **End of rules:** WORK-1\n"
     );
 }
 
@@ -80,11 +82,20 @@ fn an_id_is_not_taken_for_a_longer_one_it_begins() {
     assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
     assert_eq!(
         stdout(&output),
-        "**Constitution revision:** 2026-11-15.1\n\n### WORK-10 — Another\n\nText.\n"
+        "**Constitution revision:** 2026-11-15.1\n\
+         **Rules:** WORK-10\n\n\
+         ### WORK-10 — Another\n\nText.\n\n\
+         **End of rules:** WORK-10\n"
     );
     let output = caller.rule(&["INT-"]);
     assert_eq!(output.status.code(), Some(1));
-    assert_eq!(stdout(&output), "**Constitution revision:** 2026-11-15.1\n");
+    assert_eq!(
+        stdout(&output),
+        "**Constitution revision:** 2026-11-15.1\n\
+         **Rules:** INT-\n\n\
+         **End of rules:** (none)\n"
+    );
+    assert_eq!(stderr(&output), "rule: no rule INT- in docs/principles\n");
 }
 
 #[test]
@@ -93,9 +104,11 @@ fn the_revision_comes_first_and_modules_are_searched_too() {
     assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
     assert_eq!(
         stdout(&output),
-        "**Constitution revision:** 2026-11-15.1\n\n\
+        "**Constitution revision:** 2026-11-15.1\n\
+         **Rules:** INT-1 WORK-1\n\n\
          ### INT-1 — Handoff\n\n**Rule:** Prove it.\n\n\
-         ### WORK-1 — Governed work selection\n\n**Rule:** Name the outcome.\n"
+         ### WORK-1 — Governed work selection\n\n**Rule:** Name the outcome.\n\n\
+         **End of rules:** INT-1 WORK-1\n"
     );
 }
 
@@ -103,9 +116,14 @@ fn the_revision_comes_first_and_modules_are_searched_too() {
 fn an_id_no_file_holds_is_named_after_the_others_print_and_fails() {
     let output = Caller::fixture().rule(&["WORK-1", "NOPE-9", "INT-1"]);
     assert_eq!(output.status.code(), Some(1));
-    let printed = stdout(&output);
-    assert!(printed.contains("### WORK-1 — "));
-    assert!(printed.contains("### INT-1 — "));
+    assert_eq!(
+        stdout(&output),
+        "**Constitution revision:** 2026-11-15.1\n\
+         **Rules:** WORK-1 NOPE-9 INT-1\n\n\
+         ### WORK-1 — Governed work selection\n\n**Rule:** Name the outcome.\n\n\
+         ### INT-1 — Handoff\n\n**Rule:** Prove it.\n\n\
+         **End of rules:** WORK-1 INT-1\n"
+    );
     assert_eq!(stderr(&output), "rule: no rule NOPE-9 in docs/principles\n");
 }
 
@@ -116,7 +134,45 @@ fn it_finds_the_callers_principles_from_a_subdirectory() {
     fs::create_dir_all(&nested).unwrap();
     let output = rule_in(&nested, &["INT-1"]);
     assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
-    assert!(stdout(&output).ends_with("\n### INT-1 — Handoff\n\n**Rule:** Prove it.\n"));
+    assert_eq!(
+        stdout(&output),
+        "**Constitution revision:** 2026-11-15.1\n\
+         **Rules:** INT-1\n\n\
+         ### INT-1 — Handoff\n\n**Rule:** Prove it.\n\n\
+         **End of rules:** INT-1\n"
+    );
+}
+
+#[test]
+fn all_missing_ids_print_none_trailer_and_fail() {
+    let output = Caller::fixture().rule(&["NOPE-1", "NOPE-2"]);
+    assert_eq!(output.status.code(), Some(1));
+    assert_eq!(
+        stdout(&output),
+        "**Constitution revision:** 2026-11-15.1\n\
+         **Rules:** NOPE-1 NOPE-2\n\n\
+         **End of rules:** (none)\n"
+    );
+    assert_eq!(
+        stderr(&output),
+        "rule: no rule NOPE-1 in docs/principles\n\
+         rule: no rule NOPE-2 in docs/principles\n"
+    );
+}
+
+#[test]
+fn duplicate_requested_ids_print_in_requested_order_without_deduplication() {
+    let output = Caller::fixture().rule(&["WORK-1", "INT-1", "WORK-1"]);
+    assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
+    assert_eq!(
+        stdout(&output),
+        "**Constitution revision:** 2026-11-15.1\n\
+         **Rules:** WORK-1 INT-1 WORK-1\n\n\
+         ### WORK-1 — Governed work selection\n\n**Rule:** Name the outcome.\n\n\
+         ### INT-1 — Handoff\n\n**Rule:** Prove it.\n\n\
+         ### WORK-1 — Governed work selection\n\n**Rule:** Name the outcome.\n\n\
+         **End of rules:** WORK-1 INT-1 WORK-1\n"
+    );
 }
 
 #[test]
@@ -201,13 +257,15 @@ fn every_rule_of_this_repositorys_principles_prints_byte_for_byte() {
         .lines()
         .find(|line| line.starts_with("**Constitution revision:** "))
         .unwrap();
-    let mut expected = format!("{revision}\n");
+    let ids: Vec<_> = rules.iter().map(|(id, _)| id.as_str()).collect();
+    let list = ids.join(" ");
+    let mut expected = format!("{revision}\n**Rules:** {list}\n");
     for (_, text) in &rules {
         expected.push('\n');
         expected.push_str(text);
         expected.push('\n');
     }
-    let ids: Vec<_> = rules.iter().map(|(id, _)| id.as_str()).collect();
+    expected.push_str(&format!("\n**End of rules:** {list}\n"));
     let output = rule_in(&root.join("src"), &ids);
     assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
     assert!(stdout(&output) == expected, "output differs from the files");
@@ -263,12 +321,14 @@ fn it_reads_the_callers_revision_not_this_repositorys() {
     let output = caller.rule(&ids);
     assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
     // The tagged line ends in a Markdown line break of two spaces.
-    let mut expected = String::from("**Constitution revision:** 2026-09-30.1  \n");
+    let list = ids.join(" ");
+    let mut expected = format!("**Constitution revision:** 2026-09-30.1  \n**Rules:** {list}\n");
     for (_, text) in &rules {
         expected.push('\n');
         expected.push_str(text);
         expected.push('\n');
     }
+    expected.push_str(&format!("\n**End of rules:** {list}\n"));
     assert!(
         stdout(&output) == expected,
         "output differs from the tagged file"
