@@ -54,6 +54,7 @@ If required text cannot be located or read, substantive work is unauthorized. Pr
 - GitHub Issues and pull requests in `joeloverbeck/principles-for-repos` own active work. A proposed revision replaces the complete core and affected modules; its issue carries what `ADOPT-4` requires. A draft revision does not supersede the previously accepted revision before Jon accepts reconciliation.
 - This repository never edits another repository's files. Each adopting repository takes a revision in its own pull request, under its own `ADOPT-3` reconciliation. At Jon's request, work proposed to an adopting repository is filed in its tracker, as `docs/agents/issue-tracker.md` describes.
 - Read rules by ID with `cargo run -q --locked --offline --bin rule -- <ID>...`: exact text, framed by the revision line, `**Rules:**`, and `**End of rules:**`.
+- Verify clean commits with `cargo run --locked --offline --bin repo -- verify <tag>`. Before merging or publishing, read `docs/agents/publication.md`.
 
 ## Agent skills
 

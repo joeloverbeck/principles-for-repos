@@ -38,8 +38,8 @@ Only then, if requested, does it create and push the revision tag and read it ba
 Each run saves output/statuses and candidate identities in a new directory under
 `target/repo-checks/`. A failed check leaves failure evidence and cannot merge.
 There is no reusable success token: publication runs the checks on its own exact
-candidate. Copy the result and relevant figures into the existing PR; temporary
-local logs alone are not a durable handoff.
+candidate. Copy the result and reading figures (from `reading.log`) into the
+existing PR; temporary local logs alone are not a durable handoff.
 
 GitHub's merge operation checks the head atomically but does not provide an atomic
 base check. The command checks the base immediately before merge and the merge
