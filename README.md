@@ -34,7 +34,7 @@ Each accepted revision is a commit on `main` tagged with its label, `YYYY-MM-DD.
 $ rule WORK-1 INT-1
 ```
 
-It reads the `docs/principles/` of the working directory, or of the nearest parent directory that holds `docs/principles/principles-for-repos.md`. It never reads this repository's copy, so each repository gets the rules of the revision it adopted. It searches the core and every other Markdown file there, which in an adopting repository are its adopted modules. Exit status is 0 when every ID is found. It is 1 when some ID is in no file: the found rules still print, and standard error names each missing ID. It is 2 for no IDs, no core, a core with no revision line, a malformed rule heading, an ID held twice, or an unreadable file; in those cases nothing prints.
+It reads the `docs/principles/` of the working directory, or of the nearest parent directory that holds `docs/principles/principles-for-repos.md`, looking no further than the root of the repository it is in. It never reads this repository's copy, so each repository gets the rules of the revision it adopted. It searches the core and every other Markdown file there, which in an adopting repository are its adopted modules. Exit status is 0 when every ID is found. It is 1 when some ID is in no file: the found rules still print, and standard error names each missing ID. It is 2 for no IDs, no core, a core with no revision line, a malformed rule heading, an ID held twice, or an unreadable file; in those cases nothing prints.
 
 Install it once per machine, from a tagged revision that includes it (Rust 1.100.0 or later):
 

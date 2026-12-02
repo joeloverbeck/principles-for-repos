@@ -274,3 +274,45 @@ fn it_reads_the_callers_revision_not_this_repositorys() {
         "output differs from the tagged file"
     );
 }
+
+#[test]
+fn no_revision_line_a_malformed_heading_or_an_unreadable_file_fail_closed() {
+    let output = Caller::new(&[(
+        "principles-for-repos.md",
+        &CORE.replace("**Constitution revision:** 2026-11-15.1\n", ""),
+    )])
+    .rule(&["WORK-1"]);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(output.stdout.is_empty());
+    assert!(stderr(&output).contains("no **Constitution revision:** line"));
+
+    let output = Caller::new(&[
+        ("principles-for-repos.md", CORE),
+        (
+            "integration.md",
+            &MODULE.replace("### INT-1 —", "### INT-1 -"),
+        ),
+    ])
+    .rule(&["WORK-1"]);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(output.stdout.is_empty());
+    assert!(stderr(&output).contains("malformed rule heading: ### INT-1 - Handoff"));
+
+    let caller = Caller::fixture();
+    fs::write(caller.0.join("docs/principles/binary.md"), [0xff, 0xfe]).unwrap();
+    let output = caller.rule(&["WORK-1"]);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(output.stdout.is_empty());
+    assert!(stderr(&output).contains("cannot read docs/principles/binary.md"));
+}
+
+#[test]
+fn it_does_not_look_past_the_root_of_the_calling_repository() {
+    let caller = Caller::fixture();
+    let nested = caller.0.join("vendor/other");
+    fs::create_dir_all(nested.join(".git")).unwrap();
+    let output = rule_in(&nested, &["WORK-1"]);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(output.stdout.is_empty());
+    assert!(stderr(&output).contains("no docs/principles/principles-for-repos.md in "));
+}

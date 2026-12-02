@@ -2,8 +2,6 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::process::{Command, ExitCode};
 
-use constitution::headings;
-
 const CORE: &str = "docs/principles/principles-for-repos.md";
 const BUDGET: usize = 32_000;
 const BOOTSTRAP_CEILING: usize = 5_062;
@@ -29,7 +27,7 @@ struct Reading {
 
 impl Constitution {
     fn parse(text: &str, require_events: bool) -> Result<Self, String> {
-        let headings = headings(text);
+        let headings = constitution::headings(text);
         let mut definitions = None;
         for (index, (start, line)) in headings.iter().enumerate() {
             let end = headings.get(index + 1).map_or(text.len(), |h| h.0);

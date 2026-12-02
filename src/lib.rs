@@ -19,8 +19,7 @@ pub fn headings(text: &str) -> Vec<(usize, &str)> {
 }
 
 /// Whether `id` has the shape of a rule identifier, `NAMESPACE-NUMBER`.
-#[must_use]
-pub fn rule_id(id: &str) -> bool {
+fn rule_id(id: &str) -> bool {
     let Some((namespace, number)) = id.split_once('-') else {
         return false;
     };

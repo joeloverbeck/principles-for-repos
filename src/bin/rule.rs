@@ -28,10 +28,10 @@ fn quoted(rule: &str) -> &str {
 
 /// The core's text, then every other Markdown file's, sorted by name.
 fn documents(folder: &Path) -> Result<Vec<String>, String> {
-    let listing = |error| format!("cannot list {PRINCIPLES}: {error}");
+    let list_error = |error| format!("cannot list {PRINCIPLES}: {error}");
     let mut names = Vec::new();
-    for entry in fs::read_dir(folder).map_err(listing)? {
-        let name = entry.map_err(listing)?.file_name();
+    for entry in fs::read_dir(folder).map_err(list_error)? {
+        let name = entry.map_err(list_error)?.file_name();
         let name = name
             .to_str()
             .ok_or_else(|| format!("non-UTF-8 file name in {PRINCIPLES}"))?
@@ -52,19 +52,24 @@ fn documents(folder: &Path) -> Result<Vec<String>, String> {
 }
 
 /// The caller's `docs/principles/`: in the working directory or the nearest
-/// parent that holds the core.
+/// parent that holds the core, looking no further than the root of the
+/// repository it is in (a directory holding `.git`).
 fn principles() -> Result<PathBuf, String> {
     let here = std::env::current_dir()
         .map_err(|error| format!("cannot read the working directory: {error}"))?;
-    here.ancestors()
-        .map(|directory| directory.join(PRINCIPLES))
-        .find(|folder| folder.join(CORE).is_file())
-        .ok_or_else(|| {
-            format!(
-                "no {PRINCIPLES}/{CORE} in {} or a parent directory",
-                here.display()
-            )
-        })
+    for directory in here.ancestors() {
+        let folder = directory.join(PRINCIPLES);
+        if folder.join(CORE).is_file() {
+            return Ok(folder);
+        }
+        if directory.join(".git").exists() {
+            break;
+        }
+    }
+    Err(format!(
+        "no {PRINCIPLES}/{CORE} in {} or a parent directory within its repository",
+        here.display()
+    ))
 }
 
 fn run() -> Result<ExitCode, String> {
