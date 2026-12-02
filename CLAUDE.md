@@ -52,7 +52,8 @@ If required text cannot be located or read, substantive work is unauthorized. Pr
 
 - `docs/principles/principles-for-repos.md` and its six sibling modules are the master. This repository adopts all six; other repositories adopt the complete core and every applicable module under `ADOPT-1`. Every adopted file is copied byte for byte. Each accepted revision is a commit tagged with its revision label.
 - GitHub Issues and pull requests in `joeloverbeck/principles-for-repos` own active work. A proposed revision replaces the complete core and affected modules; its issue carries what `ADOPT-4` requires. A draft revision does not supersede the previously accepted revision before Jon accepts reconciliation.
-- This repository never edits another. Each adopting repository takes a revision in its own pull request, under its own `ADOPT-3` reconciliation.
+- This repository never edits another repository's files. Each adopting repository takes a revision in its own pull request, under its own `ADOPT-3` reconciliation. At Jon's request, work proposed to an adopting repository is filed in its tracker, as `docs/agents/issue-tracker.md` describes.
+- Read rules by ID with `cargo run -q --locked --offline --bin rule -- <ID>...`: exact text, after the revision line.
 
 ## Agent skills
 
