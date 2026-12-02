@@ -63,3 +63,7 @@ GitHub Issues and PRs in `joeloverbeck/principles-for-repos`, via `gh`. Before t
 ### Triage labels
 
 The five canonical triage labels. Before triage or readiness changes, read `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: the core's Normative definitions, then a root `GLOSSARY.md` and `docs/adr/` once either exists. Before domain-modeling, or naming a domain concept in an issue, test or interface, read `docs/agents/domain.md`.
