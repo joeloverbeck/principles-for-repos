@@ -17,6 +17,7 @@ This repository is the master copy. Jon ([@joeloverbeck](https://github.com/joel
 | `docs/principles/longitudinal.md` (`LONG`) | Mechanisms that depend on later participation and can strand accumulated state |
 | `CLAUDE.md` | This repository's own agent instructions, including the bootstrap; `AGENTS.md` is a symlink to it |
 | `docs/agents/` | How agents here use the issue tracker, the triage labels and the publication command |
+| `.claude/skills/` | Third-party agent skills, not part of the constitution: Matt Pocock's engineering and productivity skills, copied from [`mattpocock/skills`](https://github.com/mattpocock/skills) at `fe3b143`, under its MIT license (`LICENSE-mattpocock-skills`). `.agents/skills/` links to each |
 | `src/`, `tests/` | The reading checker and the guarded publication command, in Rust |
 
 ## Reading the constitution
@@ -145,7 +146,7 @@ checker; independent review traces safeguards, and Jon accepts the exact revisio
 
 ## License
 
-Licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or the [MIT License](LICENSE-MIT), at your option. This covers the constitution's text as well as the code.
+Licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or the [MIT License](LICENSE-MIT), at your option. This covers the constitution's text as well as the code. The exception is `.claude/skills/`, which keeps its upstream MIT license.
 
 Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this repository, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
 
