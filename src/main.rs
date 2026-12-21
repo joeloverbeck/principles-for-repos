@@ -11,10 +11,12 @@ const EVENTS: [(&str, &str); 3] = [
     ("merge", "- Before merge,"),
 ];
 
+type Rules = BTreeMap<String, String>;
+
 struct Constitution {
-    rules: BTreeMap<String, usize>,
+    rules: Rules,
     events: BTreeMap<&'static str, BTreeSet<String>>,
-    directly_named: BTreeSet<String>,
+    unnamed_core_rules: Vec<String>,
     definitions: usize,
     bootstrap: String,
     whole: usize,
@@ -36,15 +38,8 @@ impl Constitution {
                 return Err("multiple definitions sections".into());
             }
         }
-        let mut rules = BTreeMap::new();
-        for (id, span) in constitution::rules(text)? {
-            if rules.insert(id.to_owned(), span.len()).is_some() {
-                return Err(format!("duplicate rule {id}"));
-            }
-        }
-        if rules.is_empty() {
-            return Err("no rule headings found".into());
-        }
+        let mut rules = Rules::new();
+        include_rules(text, None, &mut rules)?;
         let bootstrap = bootstrap(text)?;
         let mut directly_named = BTreeSet::new();
         for line in bootstrap
@@ -72,10 +67,16 @@ impl Constitution {
             }
             events.insert(event, references(lines[0], &rules)?.expanded);
         }
+        // Only core rules need direct reading triggers. Modules are loaded later.
+        let unnamed_core_rules = rules
+            .keys()
+            .filter(|id| !directly_named.contains(*id))
+            .cloned()
+            .collect();
         Ok(Self {
             rules,
             events,
-            directly_named,
+            unnamed_core_rules,
             definitions: definitions.ok_or("missing Normative definitions section")?,
             bootstrap,
             whole: text.len(),
@@ -83,7 +84,7 @@ impl Constitution {
     }
 
     fn reading(&self, ids: &BTreeSet<String>) -> usize {
-        ids.iter().map(|id| self.rules[id]).sum()
+        ids.iter().map(|id| self.rules[id].len()).sum()
     }
 
     fn reference(&self) -> usize {
@@ -92,16 +93,21 @@ impl Constitution {
     }
 }
 
-fn include_module(text: &str, namespace: &str, rules: &mut BTreeSet<String>) -> Result<(), String> {
+fn include_rules(text: &str, namespace: Option<&str>, rules: &mut Rules) -> Result<(), String> {
     let found = constitution::rules(text)?;
     if found.is_empty() {
-        return Err(format!("module namespace {namespace} has no rules"));
+        return Err(match namespace {
+            Some(ns) => format!("module namespace {ns} has no rules"),
+            None => "no rule headings found".into(),
+        });
     }
-    for (id, _) in found {
-        if !id.starts_with(&format!("{namespace}-")) {
-            return Err(format!("module namespace {namespace} contains rule {id}"));
+    for (id, span) in found {
+        if let Some(ns) = namespace
+            && !id.starts_with(&format!("{ns}-"))
+        {
+            return Err(format!("module namespace {ns} contains rule {id}"));
         }
-        if !rules.insert(id.to_owned()) {
+        if rules.insert(id.to_owned(), text[span].to_owned()).is_some() {
             return Err(format!("duplicate rule {id}"));
         }
     }
@@ -127,7 +133,7 @@ fn bootstrap(text: &str) -> Result<String, String> {
     }
 }
 
-fn references(line: &str, rules: &BTreeMap<String, usize>) -> Result<Reading, String> {
+fn references(line: &str, rules: &Rules) -> Result<Reading, String> {
     let (_, reading) = line
         .split_once(": read ")
         .ok_or_else(|| format!("missing ': read ' in trigger: {line}"))?;
@@ -258,6 +264,14 @@ fn measure(name: &str, current: usize, previous: usize) {
     );
 }
 
+fn report_rules<'a>(label: &str, ids: impl Iterator<Item = &'a String>) {
+    let list = ids.map(String::as_str).collect::<Vec<_>>().join(", ");
+    println!(
+        "{label} rules: {}",
+        if list.is_empty() { "(none)" } else { &list }
+    );
+}
+
 fn run() -> Result<ExitCode, String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     if args == ["--help"] {
@@ -274,7 +288,7 @@ fn run() -> Result<ExitCode, String> {
     }
     let current_text =
         fs::read_to_string(CORE).map_err(|error| format!("cannot read {CORE}: {error}"))?;
-    let current = Constitution::parse(&current_text, true)?;
+    let mut current = Constitution::parse(&current_text, true)?;
     let declared_modules = modules(&current_text)?;
     for entry in
         fs::read_dir("docs/principles").map_err(|error| format!("cannot list modules: {error}"))?
@@ -292,22 +306,18 @@ fn run() -> Result<ExitCode, String> {
         }
     }
     check_master_adoption(&current.bootstrap, &declared_modules)?;
-    let mut current_rules: BTreeSet<_> = current.rules.keys().cloned().collect();
-    let mut current_whole = current.whole;
     for (filename, namespace) in &declared_modules {
         let text = fs::read_to_string(format!("docs/principles/{filename}"))
             .map_err(|error| format!("cannot read module {filename}: {error}"))?;
-        include_module(&text, namespace, &mut current_rules)?;
-        current_whole += text.len();
+        include_rules(&text, Some(namespace), &mut current.rules)?;
+        current.whole += text.len();
     }
     let old_text = previous(tag, CORE)?;
-    let old = Constitution::parse(&old_text, false)?;
-    let mut old_rules: BTreeSet<_> = old.rules.keys().cloned().collect();
-    let mut old_whole = old.whole;
+    let mut old = Constitution::parse(&old_text, false)?;
     for (filename, namespace) in modules(&old_text)? {
         let text = previous(tag, &format!("docs/principles/{filename}"))?;
-        include_module(&text, &namespace, &mut old_rules)?;
-        old_whole += text.len();
+        include_rules(&text, Some(&namespace), &mut old.rules)?;
+        old.whole += text.len();
     }
     let instructions = fs::read_to_string("CLAUDE.md")
         .map_err(|error| format!("cannot read CLAUDE.md: {error}"))?;
@@ -335,21 +345,27 @@ fn run() -> Result<ExitCode, String> {
         );
     }
     measure("bootstrap", current.bootstrap.len(), old.bootstrap.len());
-    measure("whole text", current_whole, old_whole);
-    for (label, from, to) in [
-        ("added", &current_rules, &old_rules),
-        ("removed", &old_rules, &current_rules),
-    ] {
-        let ids: Vec<_> = from.difference(to).map(String::as_str).collect();
-        println!(
-            "{label} rules: {}",
-            if ids.is_empty() {
-                "(none)".to_owned()
-            } else {
-                ids.join(", ")
-            }
-        );
-    }
+    measure("whole text", current.whole, old.whole);
+    report_rules(
+        "added",
+        current
+            .rules
+            .keys()
+            .filter(|id| !old.rules.contains_key(*id)),
+    );
+    report_rules(
+        "removed",
+        old.rules
+            .keys()
+            .filter(|id| !current.rules.contains_key(*id)),
+    );
+    report_rules(
+        "modified",
+        current
+            .rules
+            .iter()
+            .filter_map(|(id, text)| (old.rules.get(id)? != text).then_some(id)),
+    );
     let mut failed = false;
     if current.reference() > BUDGET {
         eprintln!(
@@ -365,16 +381,10 @@ fn run() -> Result<ExitCode, String> {
         );
         failed = true;
     }
-    let unnamed: Vec<_> = current
-        .rules
-        .keys()
-        .filter(|id| !current.directly_named.contains(*id))
-        .map(String::as_str)
-        .collect();
-    if !unnamed.is_empty() {
+    if !current.unnamed_core_rules.is_empty() {
         eprintln!(
             "FAIL: no reading trigger directly names: {}",
-            unnamed.join(", ")
+            current.unnamed_core_rules.join(", ")
         );
         failed = true;
     }
