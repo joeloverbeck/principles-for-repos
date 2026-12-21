@@ -340,6 +340,20 @@ fn distinguishes_exact_rule_edits_from_added_and_removed_ids() {
 }
 
 #[test]
+fn detects_a_same_length_module_body_edit() {
+    let repo = Repository::candidate();
+    repo.tag("before");
+    let module = repo.0.join("docs/principles/integration.md");
+    let text = fs::read_to_string(&module).unwrap();
+    let changed = text.replacen("**Trigger:**", "**trigger:**", 1);
+    fs::write(module, changed).unwrap();
+    let output = repo.check("before");
+    assert!(output.status.success());
+    let report = String::from_utf8(output.stdout).unwrap();
+    assert!(report.ends_with("modified rules: INT-1\n"), "{report}");
+}
+
+#[test]
 fn counts_trailing_whitespace_but_excludes_the_module_preamble() {
     let repo = Repository::candidate();
     repo.tag("before");
@@ -358,26 +372,41 @@ fn counts_trailing_whitespace_but_excludes_the_module_preamble() {
 }
 
 #[test]
-fn rejects_empty_rule_sets_on_either_side_before_reporting_changes() {
-    for (file, diagnostic) in [
-        (CORE, "no rule headings found"),
+fn rejects_invalid_rule_sets_on_either_side_before_reporting_changes() {
+    for (file, invalid, diagnostic) in [
+        (CORE, "# Empty\n", "no rule headings found"),
+        (
+            CORE,
+            "## WORK-1 — Wrong level\n",
+            "malformed rule heading: ## WORK-1 — Wrong level",
+        ),
         (
             "docs/principles/integration.md",
+            "# Empty\n",
             "module namespace INT has no rules",
+        ),
+        (
+            "docs/principles/integration.md",
+            "### INT-1 — First\n### INT-1 — Again\n",
+            "duplicate rule INT-1",
         ),
     ] {
         let repo = Repository::candidate();
         let path = repo.0.join(file);
         let original = fs::read(&path).unwrap();
-        fs::write(&path, "# Empty\n").unwrap();
-        let empty_current = repo.check(CURRENT);
-        repo.tag("empty");
+        fs::write(&path, invalid).unwrap();
+        let invalid_current = repo.check(CURRENT);
+        repo.tag("invalid");
         fs::write(&path, original).unwrap();
-        let empty_previous = repo.check("empty");
-        for output in [empty_current, empty_previous] {
-            assert_eq!(output.status.code(), Some(2));
-            assert!(String::from_utf8_lossy(&output.stderr).contains(diagnostic));
-            assert!(output.stdout.is_empty());
+        let invalid_previous = repo.check("invalid");
+        for (side, output) in [("current", invalid_current), ("previous", invalid_previous)] {
+            assert_eq!(output.status.code(), Some(2), "{side} {file}: {output:?}");
+            assert_eq!(
+                String::from_utf8_lossy(&output.stderr),
+                format!("ERROR: {diagnostic}\n"),
+                "{side} {file}"
+            );
+            assert!(output.stdout.is_empty(), "{side} {file}: {output:?}");
         }
     }
 }

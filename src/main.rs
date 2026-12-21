@@ -16,7 +16,7 @@ type Rules = BTreeMap<String, String>;
 struct Constitution {
     rules: Rules,
     events: BTreeMap<&'static str, BTreeSet<String>>,
-    unnamed: Vec<String>,
+    unnamed_core_rules: Vec<String>,
     definitions: usize,
     bootstrap: String,
     whole: usize,
@@ -68,7 +68,7 @@ impl Constitution {
             events.insert(event, references(lines[0], &rules)?.expanded);
         }
         // Only core rules need direct reading triggers. Modules are loaded later.
-        let unnamed = rules
+        let unnamed_core_rules = rules
             .keys()
             .filter(|id| !directly_named.contains(*id))
             .cloned()
@@ -76,7 +76,7 @@ impl Constitution {
         Ok(Self {
             rules,
             events,
-            unnamed,
+            unnamed_core_rules,
             definitions: definitions.ok_or("missing Normative definitions section")?,
             bootstrap,
             whole: text.len(),
@@ -381,10 +381,10 @@ fn run() -> Result<ExitCode, String> {
         );
         failed = true;
     }
-    if !current.unnamed.is_empty() {
+    if !current.unnamed_core_rules.is_empty() {
         eprintln!(
             "FAIL: no reading trigger directly names: {}",
-            current.unnamed.join(", ")
+            current.unnamed_core_rules.join(", ")
         );
         failed = true;
     }
