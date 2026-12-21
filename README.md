@@ -84,9 +84,12 @@ No file is changed. Exit status is 0 for mechanical checks passing, 1 for measur
 violations, and 2 for invalid input or execution failure.
 
 The report gives each reference event's rule bytes, their union plus definitions
-once, the bootstrap size, the whole text size (core plus all modules), and added
-or removed identifiers across that complete text. Reference-event reading stays
-core-only; specialist work reads the additional modules its actual claims trigger.
+once, the bootstrap size and the whole text size (core plus all modules).
+It lists added, removed and modified rule IDs in sorted order, with `(none)`
+for an empty list. A rule is modified when its ID occurs on both sides and
+any byte of its heading or body changes, including whitespace. Changes outside
+rule spans still need review. Reference-event reading stays core-only.
+Specialist work reads the additional modules its actual claims trigger.
 Each measurement includes approximate tokens (bytes divided by four, rounded up)
 and its change from the tag. A historical revision lacking a dedicated event
 trigger has no comparable total: the report says `previous unavailable`, rather

@@ -56,6 +56,35 @@ impl Repository {
         Self(path)
     }
 
+    // Only the disposable clone gets these comparison tags.
+    fn tag(&self, name: &str) {
+        for args in [
+            vec!["add", "docs/principles", "CLAUDE.md"],
+            vec![
+                "-c",
+                "user.name=Checker test",
+                "-c",
+                "user.email=checker@example.invalid",
+                "commit",
+                "--quiet",
+                "-m",
+                "Actual candidate comparison fixture",
+            ],
+            vec!["tag", name],
+        ] {
+            let output = Command::new("git")
+                .current_dir(&self.0)
+                .args(args)
+                .output()
+                .unwrap();
+            assert!(
+                output.status.success(),
+                "{}",
+                String::from_utf8_lossy(&output.stderr)
+            );
+        }
+    }
+
     fn check(&self, previous: &str) -> Output {
         Command::new(env!("CARGO_BIN_EXE_reading-checker"))
             .current_dir(&self.0)
@@ -261,33 +290,7 @@ fn module_table_cells_require_the_documented_backticks() {
 #[test]
 fn a_previous_modular_revision_includes_its_module_bytes_and_ids() {
     let repo = Repository::candidate();
-    // Keep exactly the actual candidate in a temporary local tag to exercise
-    // the next amendment's comparison; this does not create a release tag.
-    for args in [
-        vec!["add", "docs/principles", "CLAUDE.md"],
-        vec![
-            "-c",
-            "user.name=Checker test",
-            "-c",
-            "user.email=checker@example.invalid",
-            "commit",
-            "--quiet",
-            "-m",
-            "Actual candidate comparison fixture",
-        ],
-        vec!["tag", "candidate-comparison"],
-    ] {
-        let output = Command::new("git")
-            .current_dir(&repo.0)
-            .args(args)
-            .output()
-            .unwrap();
-        assert!(
-            output.status.success(),
-            "{}",
-            String::from_utf8_lossy(&output.stderr)
-        );
-    }
+    repo.tag("candidate-comparison");
     let output = repo.check("candidate-comparison");
     assert!(
         output.status.success(),
@@ -296,7 +299,7 @@ fn a_previous_modular_revision_includes_its_module_bytes_and_ids() {
     );
     let stdout = String::from_utf8(output.stdout).unwrap();
     assert!(
-        stdout.contains("added rules: (none)\nremoved rules: (none)"),
+        stdout.contains("added rules: (none)\nremoved rules: (none)\nmodified rules: (none)\n"),
         "{stdout}"
     );
     let whole = stdout
@@ -304,6 +307,79 @@ fn a_previous_modular_revision_includes_its_module_bytes_and_ids() {
         .find(|line| line.starts_with("whole text:"))
         .unwrap();
     assert!(whole.ends_with("delta +0"), "{whole}");
+}
+
+#[test]
+fn distinguishes_exact_rule_edits_from_added_and_removed_ids() {
+    let repo = Repository::candidate();
+    repo.tag("before");
+    // A same-length body edit in a core rule and a title edit in a module.
+    let core = fs::read_to_string(repo.0.join(CORE)).unwrap();
+    let (prefix, rest) = core.split_once("### WORK-6 —").unwrap();
+    let changed = rest.replacen("**Trigger:**", "**trigger:**", 1);
+    fs::write(repo.0.join(CORE), format!("{prefix}### WORK-6 —{changed}")).unwrap();
+    let module = repo.0.join("docs/principles/integration.md");
+    let text = fs::read_to_string(&module).unwrap();
+    let changed = text
+        .replace("### INT-2 — ", "### INT-2 — Revised ")
+        .replace("### INT-4 — ", "### INT-9 — ");
+    fs::write(module, changed).unwrap();
+
+    let output = repo.check("before");
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let report = String::from_utf8(output.stdout).unwrap();
+    assert!(
+        report
+            .ends_with("added rules: INT-9\nremoved rules: INT-4\nmodified rules: INT-2, WORK-6\n"),
+        "{report}"
+    );
+}
+
+#[test]
+fn counts_trailing_whitespace_but_excludes_the_module_preamble() {
+    let repo = Repository::candidate();
+    repo.tag("before");
+    let module = repo.0.join("docs/principles/integration.md");
+    let text = fs::read_to_string(&module).unwrap();
+    for (suffix, expected) in [("", "(none)"), ("\n", "INT-4")] {
+        fs::write(&module, format!("New introduction\n{text}{suffix}")).unwrap();
+        let output = repo.check("before");
+        assert!(output.status.success());
+        let report = String::from_utf8(output.stdout).unwrap();
+        assert!(
+            report.ends_with(&format!("modified rules: {expected}\n")),
+            "{report}"
+        );
+    }
+}
+
+#[test]
+fn rejects_empty_rule_sets_on_either_side_before_reporting_changes() {
+    for (file, diagnostic) in [
+        (CORE, "no rule headings found"),
+        (
+            "docs/principles/integration.md",
+            "module namespace INT has no rules",
+        ),
+    ] {
+        let repo = Repository::candidate();
+        let path = repo.0.join(file);
+        let original = fs::read(&path).unwrap();
+        fs::write(&path, "# Empty\n").unwrap();
+        let empty_current = repo.check(CURRENT);
+        repo.tag("empty");
+        fs::write(&path, original).unwrap();
+        let empty_previous = repo.check("empty");
+        for output in [empty_current, empty_previous] {
+            assert_eq!(output.status.code(), Some(2));
+            assert!(String::from_utf8_lossy(&output.stderr).contains(diagnostic));
+            assert!(output.stdout.is_empty());
+        }
+    }
 }
 
 impl Drop for Repository {
@@ -369,6 +445,7 @@ fn compares_identifiers_with_an_independent_tag_heading_census() {
     let stdout = String::from_utf8(output.stdout).unwrap();
     assert!(stdout.contains("added rules: WORK-7"), "{stdout}");
     assert!(stdout.contains("removed rules: WORK-6"), "{stdout}");
+    assert!(stdout.contains("modified rules: (none)\n"), "{stdout}");
 }
 
 #[test]
