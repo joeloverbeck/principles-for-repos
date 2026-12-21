@@ -2,10 +2,10 @@
 
 The master copy of **Principles for Repositories**, the constitution Jon's repositories adopt. Jon is the acceptance authority for every revision. [`README.md`](README.md) says how a repository adopts one.
 
-<!-- BEGIN PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-11-28.1 -->
+<!-- BEGIN PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-12-21.1 -->
 ## Repository constitution
 
-This repository adopts `docs/principles/principles-for-repos.md`, revision **2026-11-28.1**, and the modules below as binding. `CLAUDE.md` is the real root instruction file; `AGENTS.md` is its symlink.
+This repository adopts `docs/principles/principles-for-repos.md`, revision **2026-12-21.1**, and the modules below as binding. `CLAUDE.md` is the real root instruction file; `AGENTS.md` is its symlink.
 
 Adopted modules: `fidelity.md`, `agency-simulation.md`, `search-adaptation.md`, `evaluators-scores.md`, `integration.md`, `longitudinal.md`.
 
@@ -28,6 +28,7 @@ An exact quotation of a current-revision rule in a brief naming that revision sa
 - Before interpreting meaning for a consequential decision: read `SEM-1`, `SEM-2`, `AUTH-3`.
 - Before a representation, specification or structured prerequisite constrains work: read `REP-1`, `REP-2`, `REP-3`.
 - Before adding or changing a capability or repository boundary: read `BOUND-1`, `BOUND-2`, `BOUND-3`, `BOUND-4`.
+- Before adding or substantially revising logic in maintained tools, scripts or tests: read `BOUND-3`.
 - Before dividing or mounting private content: read `BOUND-5`.
 - Before composing or designing skills or semantic capabilities, or coordinating work across repositories: read `AGENT-1`, `AGENT-2`.
 - Before a handoff, human wait or unattended continuation: read `AGENT-3`, `AGENT-4`, `WORK-3`, `WORK-5`, `OPS-4`, `OPS-7`.
@@ -46,7 +47,7 @@ Human intent → constrained proposal → checks → inspectable consequences �
 Stop discretionary expansion and read the controlling rules when inputs, oracles, lifecycle evidence or no-match outcomes are missing; an essential consumer handoff remains untested; claims outrun evidence or burden exceeds appetite; presentation, scores, replay or compliance substitute for a different claim, hide failed requirements or obscure causal credit; capability, boundary, fan-out, non-convergence or terminal-decision limits arise; or authority conflicts or a human request would transfer technical investigation to the human. Use the routes above and applicable modules.
 
 If required text cannot be located or read, substantive work is unauthorized. Preserve potentially applicable safeguards while investigating. `AGENT-5` reserves only the human remainder; ordinary implementation uncertainty permits governed investigation and reversible work.
-<!-- END PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-11-28.1 -->
+<!-- END PRINCIPLES-FOR-REPOS BOOTSTRAP 2026-12-21.1 -->
 
 ## This repository
 
