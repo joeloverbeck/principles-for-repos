@@ -39,10 +39,10 @@ It reads the `docs/principles/` of the working directory, or of the nearest pare
 Install it once per machine, from a tagged revision that includes it (Rust 1.100.0 or later):
 
 ```console
-cargo install --locked --git https://github.com/joeloverbeck/principles-for-repos --tag <revision> --bin rule
+cargo install --locked --git https://github.com/joeloverbeck/principles-for-repos --tag 2026-12-21.1 --bin rule
 ```
 
-The tag pins the reader's version, not the constitution it reads. The first tag that includes it is the first revision accepted after [#16](https://github.com/joeloverbeck/principles-for-repos/issues/16); until then, install with `--branch main` in place of `--tag <revision>`. In this repository, `cargo run --locked --offline --bin rule -- <ID>...` runs it without installing.
+The first tag containing `rule` is `2026-12-21.1`. The tag pins the reader. It reads the calling repository's own revision, including older revisions. In this repository, `cargo run --locked --offline --bin rule -- <ID>...` runs it without installing.
 
 ## Adopting a revision
 
